@@ -116,7 +116,9 @@ export default function DiscoverDialog({ open, demo, onClose, onDone }: { open: 
                 (done, cur) => setProgress(`جارٍ: ${cur.label} (${done + 1} من ${plan.runnable.length})…`)
             );
             if (run.outcomes.length) {
-                const r = mergeOutcomes(run.outcomes);
+                // a batch is many searches, not many cities: drop the city count so the summary does not say "6 cities"
+                const { cities: _cities, ...r } = mergeOutcomes(run.outcomes);
+                void _cities;
                 setResult(r);
                 setStatus((st) => (st ? { ...st, used: r.used, limit: r.limit } : st));
                 onDone(r);
