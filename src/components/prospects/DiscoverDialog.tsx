@@ -22,6 +22,8 @@ import { discoveryStatus, runDiscovery } from "../../lib/discovery/client";
 import type { DiscoveryStatus, SearchOutcome } from "../../lib/discovery/client";
 import { cleanCities, estimateRequests, mergeOutcomes, runCities, MAX_CITIES } from "../../lib/discovery/multicity";
 import { pagesFor } from "../../lib/discovery/places";
+import { PRESETS, planBatch, runBatch } from "../../lib/discovery/presets";
+import type { Preset } from "../../lib/discovery/presets";
 import type { Lang } from "../../lib/discovery/places";
 import { CITIES, COUNTRIES } from "../../lib/prospects/options";
 import { Select } from "./controls";
@@ -46,6 +48,9 @@ export default function DiscoverDialog({ open, demo, onClose, onDone }: { open: 
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
     const [result, setResult] = useState<SearchOutcome | null>(null);
+    // a ready-made batch waiting for the admin to confirm its cost
+    const [confirm, setConfirm] = useState<Preset | null>(null);
+    const [batchNote, setBatchNote] = useState("");
 
     useEffect(() => {
         if (!open || demo) return;
@@ -67,6 +72,7 @@ export default function DiscoverDialog({ open, demo, onClose, onDone }: { open: 
     const submit = async () => {
         setBusy(true);
         setError("");
+        setBatchNote("");
         setResult(null);
         try {
             const base = { type, keywords, country, language, minRating: minRating ? Number(minRating) : null, max };
@@ -92,6 +98,46 @@ export default function DiscoverDialog({ open, demo, onClose, onDone }: { open: 
         }
     };
 
+    const startPreset = async (p: Preset) => {
+        setConfirm(null);
+        setBusy(true);
+        setError("");
+        setResult(null);
+        setBatchNote("");
+        try {
+            const plan = planBatch(p.searches, left);
+            if (!plan.runnable.length) {
+                setError("لا يكفي الرصيد الشهري المتبقي لبدء هذا الجلب.");
+                return;
+            }
+            const run = await runBatch(
+                plan.runnable,
+                (x) => runDiscovery({ type: x.type, keywords: x.keywords, country: x.country, city: x.city, language: x.language, minRating: null, max: 60 }),
+                (done, cur) => setProgress(`جارٍ: ${cur.label} (${done + 1} من ${plan.runnable.length})…`)
+            );
+            if (run.outcomes.length) {
+                // a batch is many searches, not many cities: drop the city count so the summary does not say "6 cities"
+                const { cities: _cities, ...r } = mergeOutcomes(run.outcomes);
+                void _cities;
+                setResult(r);
+                setStatus((st) => (st ? { ...st, used: r.used, limit: r.limit } : st));
+                onDone(r);
+            }
+            const notes: string[] = [];
+            if (plan.skipped.length) notes.push(`لم تُنفَّذ ${plan.skipped.length} عمليات بحث لأن الرصيد الشهري لا يكفيها.`);
+            if (run.failed) notes.push(`توقف الجلب عند «${run.failed.label}»: ${run.failed.message}${run.outcomes.length ? ` — حُفظت نتائج العمليات السابقة (${run.outcomes.length}).` : ""}`);
+            setBatchNote(notes.join(" "));
+        } catch (e) {
+            setError((e as Error).message);
+        } finally {
+            setBusy(false);
+            setProgress("");
+        }
+    };
+
+    const confirmPlan = confirm ? planBatch(confirm.searches, left) : null;
+    const presetsBlocked = busy || demo || status === null || !status.configured;
+
     return (
         <Dialog open={open} onClose={busy ? undefined : onClose} fullWidth maxWidth="sm">
             <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1 }}>
@@ -104,6 +150,53 @@ export default function DiscoverDialog({ open, demo, onClose, onDone }: { open: 
                 {status && !status.configured && (
                     <Alert severity="warning">مفتاح Google Places غير مضاف بعد. أضف GOOGLE_PLACES_API_KEY في Vercel ثم أعد النشر.</Alert>
                 )}
+
+                <Box sx={{ border: "1px solid", borderColor: "divider", borderRadius: 2, p: 1.75, bgcolor: "action.hover" }}>
+                    <Typography sx={{ fontSize: 13, fontWeight: 800, mb: 0.5 }}>جلب موسّع جاهز (عيادات الأسنان)</Typography>
+                    <Typography sx={{ fontSize: 12.5, color: "text.secondary", mb: 1.25, lineHeight: 1.8 }}>
+                        يكرر البحث بصيغ وأحياء ولغات مختلفة ليغطي أكثر من حدّ الستين نتيجة. المكرر لا يُضاف مرتين.
+                    </Typography>
+                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+                        {PRESETS.map((p) => (
+                            <Button key={p.id} variant="outlined" size="small" disabled={presetsBlocked} onClick={() => setConfirm(p)} sx={{ fontWeight: 700 }}>
+                                {p.title} ({p.searches.length})
+                            </Button>
+                        ))}
+                    </Box>
+                    {confirm && confirmPlan && (
+                        <Box sx={{ mt: 1.5 }}>
+                            <Alert severity={confirmPlan.skipped.length ? "warning" : "info"} sx={{ "& .MuiAlert-message": { width: "100%" } }}>
+                                <Typography sx={{ fontSize: 13, fontWeight: 700 }}>{confirm.title}</Typography>
+                                <Typography sx={{ fontSize: 12.5, lineHeight: 1.8 }}>{confirm.note}</Typography>
+                                <Box component="ul" sx={{ m: 0, my: 0.75, pl: 2.5, fontSize: 12.5, lineHeight: 1.7 }}>
+                                    {confirm.searches.map((x, i) => (
+                                        <li key={x.label} style={{ opacity: i < confirmPlan.runnable.length ? 1 : 0.45 }}>
+                                            {x.label}
+                                        </li>
+                                    ))}
+                                </Box>
+                                <Typography sx={{ fontSize: 12.5, lineHeight: 1.8 }}>
+                                    ستُنفَّذ <b>{confirmPlan.runnable.length}</b> من {confirm.searches.length} عملية بحث، وتستهلك حتى <b>{confirmPlan.requests}</b> طلبًا من Google (الكلفة التقديرية حوالي{" "}
+                                    <bdi>${(confirmPlan.requests * 0.035).toFixed(2)}</bdi> بعد الحصة المجانية)
+                                    {left !== null && (
+                                        <>
+                                            {" "}· المتبقي هذا الشهر <b dir="ltr">{left}</b> طلبًا
+                                        </>
+                                    )}
+                                    .{confirmPlan.skipped.length > 0 && <> الباقي (الباهت) لا يكفيه الرصيد فلن يُنفَّذ.</>} بعدها افحص المواقع وراجع النتائج.
+                                </Typography>
+                                <Box sx={{ display: "flex", gap: 1, mt: 1.25 }}>
+                                    <Button size="small" variant="contained" disabled={!confirmPlan.runnable.length} onClick={() => startPreset(confirm)}>
+                                        ابدأ الجلب
+                                    </Button>
+                                    <Button size="small" onClick={() => setConfirm(null)}>
+                                        إلغاء
+                                    </Button>
+                                </Box>
+                            </Alert>
+                        </Box>
+                    )}
+                </Box>
 
                 <Autocomplete
                     freeSolo
@@ -176,6 +269,7 @@ export default function DiscoverDialog({ open, demo, onClose, onDone }: { open: 
                 </Typography>
                 {left !== null && left < pages && <Alert severity="error">لا يكفي الرصيد الشهري المتبقي ({left}) لهذا البحث. قلّل عدد النتائج.</Alert>}
                 {error && <Alert severity="error">{error}</Alert>}
+                {batchNote && <Alert severity="warning">{batchNote}</Alert>}
                 {result && (
                     <Alert severity="success">
                         وجدنا {result.found} نتيجة{result.cities && result.cities > 1 ? ` في ${result.cities} مدن` : ""}: {result.inserted} جديدة و{result.updated} محدّثة ({result.requests} طلب).

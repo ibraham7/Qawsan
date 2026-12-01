@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test:prospects": "node scripts/test-prospects.ts",
     "test:discovery": "node scripts/test-discovery.ts",
+    "test:presets": "node scripts/test-presets.ts",
     "test:campaigns": "node scripts/test-campaigns.ts",
     "test:reports": "node scripts/test-reports.ts",
     "test:filters": "node scripts/test-filters.ts",
