@@ -60,6 +60,7 @@ import DiscoverDialog from "../components/prospects/DiscoverDialog";
 import FilterSidebar from "../components/prospects/FilterSidebar";
 import Results, { ActiveChips } from "../components/prospects/Results";
 import ReportsTab from "../components/prospects/ReportsTab";
+import TodayTab from "../components/prospects/TodayTab";
 import SettingsTab from "../components/prospects/SettingsTab";
 import SuppressionsTab from "../components/prospects/SuppressionsTab";
 import { Select } from "../components/prospects/controls";
@@ -88,8 +89,9 @@ const SORTS = [
 ];
 
 /** sections next to the people / companies search, in the same top bar */
-type Section = "search" | "campaigns" | "email" | "reports" | "suppressions" | "settings";
+type Section = "search" | "today" | "campaigns" | "email" | "reports" | "suppressions" | "settings";
 const SECTIONS: { id: Exclude<Section, "search">; label: string }[] = [
+    { id: "today", label: "شغل اليوم" },
     { id: "campaigns", label: "الحملات" },
     { id: "email", label: "الإيميل" },
     { id: "reports", label: "التقارير" },
@@ -471,6 +473,10 @@ function Workspace({ backend, email }: { backend: Backend; email: string | null 
                             }} />
                         </>
                     )}
+                    {section === "today" && <TodayTab backend={backend} onStatusChanged={() => {
+                        setReload((x) => x + 1);
+                        loadBlocked(); // a "stop" reply adds the number to do-not-contact
+                    }} />}
                     {section === "reports" && <ReportsTab backend={backend} onStatusChanged={() => setReload((x) => x + 1)} />}
                     {section === "suppressions" && (
                         <SuppressionsTab

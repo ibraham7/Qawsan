@@ -5,6 +5,7 @@ import { phoneKind } from "../discovery/places";
 import { MAX_ISSUE, phoneDigits } from "./campaigns.ts";
 import type { Campaign, Recipient } from "./campaigns.ts";
 import type { Existing } from "./csvimport.ts";
+import { STOP_LINE_TR, TODAY_CAMPAIGN } from "./today.ts";
 import { supabase } from "../supabase";
 import { applyTo, compile, matches, normDomain } from "./query.ts";
 import type { Compiled, Context, Filterable } from "./query.ts";
@@ -140,6 +141,10 @@ export interface Backend {
     followedUpSince(iso: string): Promise<Recipient[]>;
     /** record a follow-up as sent, or skipped (never followed up again) */
     markFollowUp(r: Recipient, status: "sent" | "skipped"): Promise<void>;
+    /** the messages recorded from the "today's work" screen */
+    todayRecords(): Promise<Recipient[]>;
+    /** record a first message sent from that screen; the company becomes "contacted" */
+    logSend(company: CompanyRow, phone: string, message: string): Promise<void>;
 }
 
 const EMPTY_COUNTS: Campaign["counts"] = { pending: 0, sent: 0, skipped: 0, replied: 0, stopped: 0, failed: 0 };
@@ -361,6 +366,37 @@ export const supabaseBackend: Backend = {
         const { error } = await supabase.from(T.recipients).update({ followup_status: status, followup_at: new Date().toISOString() }).eq("id", r.id);
         fail(error);
     },
+    async todayRecords() {
+        const c = await supabase.from(T.campaigns).select("id").eq("name", TODAY_CAMPAIGN);
+        fail(c.error);
+        const ids = (c.data ?? []).map((x) => x.id as string);
+        if (!ids.length) return [];
+        const { data, error } = await supabase.from(T.recipients).select("*").in("campaign_id", ids).limit(5000);
+        fail(error);
+        return (data ?? []) as Recipient[];
+    },
+    async logSend(company, phone, message) {
+        // one campaign keeps the whole record, so follow-ups and reports work as for any campaign
+        const found = await supabase.from(T.campaigns).select("id").eq("name", TODAY_CAMPAIGN).order("created_at").limit(1);
+        fail(found.error);
+        let id = found.data?.[0]?.id as string | undefined;
+        if (!id) {
+            const made = await supabase
+                .from(T.campaigns)
+                .insert({ name: TODAY_CAMPAIGN, channel: "whatsapp", subject: "", message: message.slice(0, 2000), stop_line: STOP_LINE_TR, daily_limit: 20, status: "done" })
+                .select("id")
+                .single();
+            fail(made.error);
+            id = (made.data as { id: string }).id;
+        }
+        // uniqueness is an expression index, so upsert cannot be used: update the row for this number, or add it
+        const row = { campaign_id: id, company_id: company.id, name: company.name.slice(0, 200), phone: phoneDigits(phone), email: "", status: "sent", sent_at: new Date().toISOString() };
+        const old = await supabase.from(T.recipients).select("id").eq("campaign_id", id).eq("phone", row.phone).limit(1);
+        fail(old.error);
+        const { error } = old.data?.length ? await supabase.from(T.recipients).update(row).eq("id", old.data[0].id as string) : await supabase.from(T.recipients).insert(row);
+        fail(error);
+        await this.setStatus([company.id], "contacted");
+    },
     async deleteCampaign(id) {
         const { error } = await supabase.from(T.campaigns).delete().eq("id", id);
         fail(error);
@@ -525,6 +561,20 @@ export function demoBackend(data: { companies: CompanyRow[]; people: PersonRow[]
         },
         async followedUpSince(iso) {
             return recipients.filter((r) => r.followup_status === "sent" && !!r.followup_at && r.followup_at >= iso);
+        },
+        async todayRecords() {
+            const ids = new Set(campaigns.filter((c) => c.name === TODAY_CAMPAIGN).map((c) => c.id));
+            return recipients.filter((r) => ids.has(r.campaign_id));
+        },
+        async logSend(company, phone, message) {
+            const now = new Date().toISOString();
+            let id = campaigns.find((c) => c.name === TODAY_CAMPAIGN)?.id;
+            if (!id) {
+                id = crypto.randomUUID();
+                campaigns = [{ id, name: TODAY_CAMPAIGN, channel: "whatsapp", subject: "", message, stop_line: STOP_LINE_TR, daily_limit: 20, status: "done", approved_at: now, created_at: now }, ...campaigns];
+            }
+            recipients = [...recipients, { id: crypto.randomUUID(), campaign_id: id, company_id: company.id, name: company.name, phone: phoneDigits(phone), email: "", status: "sent", sent_at: now, followup_status: "", followup_at: null }];
+            await this.setStatus([company.id], "contacted");
         },
         async markFollowUp(r, status) {
             recipients = recipients.map((x) => (x.id === r.id ? { ...x, followup_status: status, followup_at: new Date().toISOString() } : x));
