@@ -2,27 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { Box, Button, IconButton, TextField, Typography } from "@mui/material";
+import { Box, Button, Chip, IconButton, TextField, Typography } from "@mui/material";
 import ChatRoundedIcon from "@mui/icons-material/ChatRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 
 import { useI18n } from "../../i18n";
-import { CHAT_LIMITS } from "../../lib/ai";
+import { CHAT_LIMITS, splitLinks } from "../../lib/ai";
 import type { ChatMessage } from "../../lib/ai";
 
 const COPY = {
     ar: {
-        open: "اسأل المساعد", close: "إغلاق", title: "مساعد قوسان", hello: "أهلًا، اسألني عن خدماتنا أو عن نظام العيادات.",
+        chips: ["بدي موقع لشغلي", "شو بيعمل نظام العيادات؟", "كيف بتشتغلوا؟"], open: "اسأل المساعد", close: "إغلاق", title: "مساعد قوسان", hello: "أهلًا، اسألني عن خدماتنا أو عن نظام العيادات.",
         notice: "مساعد آلي وقد يخطئ. رسائلك تُرسل إلى مزوّد ذكاء اصطناعي، فلا تكتب معلومات شخصية أو صحية.",
         placeholder: "اكتب سؤالك", send: "إرسال", wait: "لحظة…", error: "تعذر الرد الآن. يمكنك مراسلتنا من نموذج المشروع.", form: "نموذج المشروع",
     },
     en: {
-        open: "Ask the assistant", close: "Close", title: "Qawsan assistant", hello: "Hello, ask me about our services or the clinic system.",
+        chips: ["I need a website", "What does the clinic system do?", "How do you work?"], open: "Ask the assistant", close: "Close", title: "Qawsan assistant", hello: "Hello, ask me about our services or the clinic system.",
         notice: "An automated assistant that can be wrong. Messages go to an AI provider, so do not write personal or health details.",
         placeholder: "Your question", send: "Send", wait: "One moment…", error: "I can't answer right now. You can reach us through the project form.", form: "Project form",
     },
     tr: {
-        open: "Asistana sorun", close: "Kapat", title: "Qawsan asistanı", hello: "Merhaba, hizmetlerimizi veya klinik sistemini sorabilirsiniz.",
+        chips: ["Web sitesi istiyorum", "Klinik sistemi ne yapar?", "Nasıl çalışıyorsunuz?"], open: "Asistana sorun", close: "Kapat", title: "Qawsan asistanı", hello: "Merhaba, hizmetlerimizi veya klinik sistemini sorabilirsiniz.",
         notice: "Otomatik bir asistandır ve yanılabilir. Mesajlarınız bir yapay zekâ sağlayıcısına gönderilir; kişisel veya sağlık bilgisi yazmayın.",
         placeholder: "Sorunuzu yazın", send: "Gönder", wait: "Bir saniye…", error: "Şu an yanıt veremiyorum. Proje formundan bize ulaşabilirsiniz.", form: "Proje formu",
     },
@@ -54,9 +54,9 @@ export default function Assistant() {
         end.current?.scrollIntoView({ block: "nearest" });
     }, [messages, busy, failed]);
 
-    const send = async (event: FormEvent) => {
-        event.preventDefault();
-        const content = text.trim();
+    const send = async (event: FormEvent | null, value = text) => {
+        event?.preventDefault();
+        const content = value.trim();
         if (!content || busy) return;
         const next: ChatMessage[] = [...messages, { role: "user", content }];
         setMessages(next);
@@ -97,9 +97,24 @@ export default function Assistant() {
                         <Typography sx={{ ...bubble, alignSelf: "flex-start", bgcolor: "action.hover" }}>{c.hello}</Typography>
                         {messages.map((m, i) => (
                             <Typography key={i} dir="auto" sx={{ ...bubble, alignSelf: m.role === "user" ? "flex-end" : "flex-start", bgcolor: m.role === "user" ? "primary.main" : "action.hover", color: m.role === "user" ? "#04110C" : "text.primary" }}>
-                                {m.content}
+                                {splitLinks(m.content).map((part, j) =>
+                                    part.link ? (
+                                        <a key={j} href={part.text} dir="ltr" style={{ color: "inherit", textDecoration: "underline" }}>
+                                            {part.text}
+                                        </a>
+                                    ) : (
+                                        part.text
+                                    ),
+                                )}
                             </Typography>
                         ))}
+                        {!messages.length && (
+                            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8 }}>
+                                {c.chips.map((chip) => (
+                                    <Chip key={chip} label={chip} variant="outlined" onClick={() => void send(null, chip)} />
+                                ))}
+                            </Box>
+                        )}
                         {busy && <Typography sx={{ fontSize: 13, color: "text.secondary" }}>{c.wait}</Typography>}
                         {failed && (
                             <Typography sx={{ fontSize: 13, color: "error.main" }}>
