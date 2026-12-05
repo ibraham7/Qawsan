@@ -44,6 +44,7 @@ function Footer() {
     { label: t.footer.uiux, href: to("/#services"), key: "uiux" },
     { label: t.footer.development, href: to("/#services"), key: "development" },
     { label: t.footer.products, href: to("/#services"), key: "products" },
+    { label: "Qawsan Clinic", href: to("/clinics"), key: "clinic" },
   ];
 
   const rateLink = { label: t.footer.rate, href: to("/review") };

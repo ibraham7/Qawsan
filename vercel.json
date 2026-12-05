@@ -5,6 +5,14 @@
       "destination": "/start-project/index.html"
     },
     {
+      "source": "/clinics",
+      "destination": "/clinics/index.html"
+    },
+    {
+      "source": "/:lang(en|tr)/clinics",
+      "destination": "/:lang/clinics/index.html"
+    },
+    {
       "source": "/review",
       "destination": "/review/index.html"
     },
