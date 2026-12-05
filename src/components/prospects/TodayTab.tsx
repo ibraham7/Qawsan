@@ -19,6 +19,7 @@ import {
     planToday,
 } from "../../lib/prospects/today";
 import type { CompanyRow } from "../../lib/prospects/types";
+import AssistPanel from "./AssistPanel";
 
 const KEY = "qawsan-today-first";
 
@@ -136,6 +137,8 @@ export default function TodayTab({ backend, onStatusChanged }: { backend: Backen
                     </Box>
                 ))}
             </Box>
+
+            <AssistPanel demo={backend.demo} />
 
             {plan.followUps.length > 0 && (
                 <Box component="section" sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
