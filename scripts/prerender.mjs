@@ -20,7 +20,7 @@ const SITE = "https://qawsan.website";
 // production builds of React/MUI (set before the renderer is imported)
 process.env.NODE_ENV ??= "production";
 
-const { render, fetchProjects, fetchReviews, postsByLocale, translationsOf, localize, MESSAGES, LEGAL, LOCALES, LOCALE_META, localizePath } =
+const { render, fetchProjects, fetchReviews, postsByLocale, translationsOf, localize, MESSAGES, LEGAL, CLINICS, LOCALES, LOCALE_META, localizePath } =
   await import(pathToFileURL(path.join(SSR, "entry-server.js")).href);
 
 const ORG = { "@id": `${SITE}/#organization` };
@@ -53,6 +53,7 @@ const today = new Date().toISOString().slice(0, 10);
 const PAGES = [
   { page: "/", kind: "home", priority: "1.0" },
   { page: "/start-project", kind: "start", priority: "0.8" },
+  { page: "/clinics", kind: "clinics", priority: "0.9" },
   { page: "/blog", kind: "blog", priority: "0.8" },
   { page: "/privacy", kind: "privacy", priority: "0.3" },
   { page: "/terms", kind: "terms", priority: "0.3" },
@@ -235,6 +236,7 @@ for (const route of routes) {
     start: { title: t.meta.startTitle, description: t.meta.startDescription, ogTitle: t.meta.startTitle, ogDescription: t.meta.startDescription },
     review: { title: t.review.metaTitle, description: t.review.metaDescription, ogTitle: t.review.metaTitle, ogDescription: t.review.metaDescription },
     blog: { title: t.meta.blogTitle, description: t.meta.blogDescription, ogTitle: t.meta.blogTitle, ogDescription: t.meta.blogDescription },
+    clinics: { title: CLINICS[locale].metaTitle, description: CLINICS[locale].metaDescription, ogTitle: CLINICS[locale].metaTitle, ogDescription: CLINICS[locale].metaDescription },
     privacy: legalCopy(locale, "privacy"),
     terms: legalCopy(locale, "terms"),
     cookies: legalCopy(locale, "cookies"),

@@ -17,6 +17,7 @@ const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Review = lazy(() => import("./pages/Review"));
 const Legal = lazy(() => import("./pages/Legal"));
+const Clinics = lazy(() => import("./pages/Clinics"));
 
 interface RootProps {
   path: string;
@@ -64,6 +65,7 @@ function Root({ path, cache }: RootProps) {
   const isAdmin = route === "/admin" || isProspects;
   const isBlog = route === "/blog";
   const isReview = route === "/review";
+  const isClinics = route === "/clinics";
   const legalKind = route === "/privacy" ? "privacy" : route === "/terms" ? "terms" : route === "/cookies" ? "cookies" : null;
   const postSlug = route.startsWith("/blog/") ? route.slice("/blog/".length) : null;
 
@@ -89,6 +91,10 @@ function Root({ path, cache }: RootProps) {
           ) : legalKind ? (
             <Suspense fallback={null}>
               <Legal kind={legalKind} mode={mode} onToggleTheme={handleToggleTheme} />
+            </Suspense>
+          ) : isClinics ? (
+            <Suspense fallback={null}>
+              <Clinics mode={mode} onToggleTheme={handleToggleTheme} />
             </Suspense>
           ) : isReview ? (
             <Suspense fallback={null}>
