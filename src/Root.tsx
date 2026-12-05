@@ -18,6 +18,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Review = lazy(() => import("./pages/Review"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Clinics = lazy(() => import("./pages/Clinics"));
+const Assistant = lazy(() => import("./components/common/Assistant"));
 
 interface RootProps {
   path: string;
@@ -78,6 +79,12 @@ function Root({ path, cache }: RootProps) {
           {/* stars and planets behind every public page */}
           {!isAdmin && <SpaceBackdrop />}
           {!isAdmin && <ConsentBanner />}
+          {/* browser only: it asks the server whether the chat is switched on */}
+          {!isAdmin && typeof window !== "undefined" && (
+            <Suspense fallback={null}>
+              <Assistant />
+            </Suspense>
+          )}
 
           <Box sx={{ position: "relative", zIndex: 1 }}>
           {isProspects ? (

@@ -106,6 +106,12 @@
     }
   ],
   "functions": {
+    "api/assistant.ts": {
+      "maxDuration": 30
+    },
+    "api/prospects/assist.ts": {
+      "maxDuration": 30
+    },
     "api/prospects/enrich.ts": {
       "maxDuration": 60
     },
