@@ -1,7 +1,7 @@
 // Browser calls to /api/prospects/* with the signed-in admin's session token.
 
 import { supabase } from "../supabase";
-import type { AssistResult, AssistTask } from "../ai";
+import type { ChatMessage } from "../ai";
 import type { SearchInput } from "./places";
 
 export interface DiscoveryStatus {
@@ -74,7 +74,7 @@ export interface SendBatch {
 export const discoveryStatus = () => call<DiscoveryStatus>("/api/prospects/search");
 export const runDiscovery = (input: SearchInput) => call<SearchOutcome>("/api/prospects/search", input);
 export const mailStatus = () => call<MailStatus>("/api/prospects/email-status");
-export const assist = (task: AssistTask, text: string) => call<AssistResult>("/api/prospects/assist", { task, text });
+export const assist = (messages: ChatMessage[]) => call<{ reply: string }>("/api/prospects/assist", { messages });
 export const mailTest = () => call<{ to: string }>("/api/prospects/email-status", {});
 export const sendBatch = (campaignId: string) => call<SendBatch>("/api/prospects/email-send", { campaignId });
 export const runAudit = (ids: string[]) => call<AuditOutcome>("/api/prospects/audit", { ids });
