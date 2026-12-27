@@ -96,7 +96,8 @@ const FREE_BUILDERS = /(^|\.)(blogspot\.[a-z.]+|wixsite\.com|business\.site|weeb
 const SOCIAL_HOST = /(^|\.)(instagram|facebook|fb|twitter|x|tiktok|snapchat|linkedin|youtube|linktr)\.(com|me|ee)$/i;
 const BOOKING = /حجز|احجز|احجزي|موعد|book(ing)?\b|appointment|reserv|randevu|rezervasyon/i;
 
-const strip = (html: string) =>
+/** the words a reader that does not run JavaScript gets from the page */
+export const pageText = (html: string) =>
     html
         .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/gi, " ")
         .replace(/<[^>]+>/g, " ")
@@ -218,7 +219,7 @@ export function redirectTarget(html: string, pageUrl: string): string | null {
 export function auditPage(page: PageFacts, extra: Extra = {}, now = new Date()): SiteAudit {
     const html = page.html;
     const head = html.slice(0, 60_000);
-    const text = strip(html);
+    const text = pageText(html);
     const issues: IssueCode[] = [];
     const host = hostOf(page.url);
 

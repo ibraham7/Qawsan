@@ -1,6 +1,8 @@
 // Filter state for the /prospects page. Kept as plain JSON so it can live in the URL,
 // in saved searches (jsonb) and in personas.
 
+import type { AiReady } from "../discovery/aiready.ts";
+
 export type Tab = "people" | "companies";
 
 /** values to include (match any) and values to exclude (match none) */
@@ -159,6 +161,8 @@ export interface CompanyRow {
     site_seo: number | null;
     site_a11y: number | null;
     site_lcp_ms: number | null;
+    /** readiness for AI assistants; null until the site is checked */
+    site_ai: AiReady | null;
     archived: boolean;
     status: string;
     phone_kind: string;

@@ -934,12 +934,15 @@ export default function Prospects() {
     }, [wantDemo]);
 
     // ?report=<company id> opens that company's printable website report instead of the workspace
-    const reportId = new URLSearchParams(window.location.search).get("report");
-    if (wantDemo) return demo ? reportId ? <SiteReport backend={demo} id={reportId} /> : <Workspace backend={demo} email={null} /> : null;
+    // (&kind=ai: its AI-readiness report)
+    const query = new URLSearchParams(window.location.search);
+    const reportId = query.get("report");
+    const kind = query.get("kind") === "ai" ? "ai" : "site";
+    if (wantDemo) return demo ? reportId ? <SiteReport backend={demo} id={reportId} kind={kind} /> : <Workspace backend={demo} email={null} /> : null;
     return (
         <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
             <AdminGate title="العملاء المحتملون">
-                {(session) => (reportId ? <SiteReport backend={supabaseBackend} id={reportId} /> : <Workspace backend={supabaseBackend} email={session.user.email ?? null} />)}
+                {(session) => (reportId ? <SiteReport backend={supabaseBackend} id={reportId} kind={kind} /> : <Workspace backend={supabaseBackend} email={session.user.email ?? null} />)}
             </AdminGate>
         </Box>
     );

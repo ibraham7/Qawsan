@@ -5,6 +5,7 @@ import { Alert, Box, Button, Chip, Divider, Drawer, IconButton, Link, TextField,
 import { useTheme } from "@mui/material/styles";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 
+import { AI_CHECKS, AI_LABEL, aiLevel } from "../../lib/discovery/aiready";
 import { ISSUE_LABEL, bucket } from "../../lib/discovery/siteaudit";
 import { reportAvailable } from "../../lib/prospects/sitereport";
 import { cleanWhatsapp } from "../../lib/prospects/contactedit";
@@ -167,6 +168,33 @@ export default function CompanyDrawer({ company, onClose, onSetWhatsapp }: { com
                                     </Button>
                                 )}
                             </>
+                        )}
+                    </Row>
+                    <Row label="جاهزية الذكاء الاصطناعي">
+                        {c.site_ai ? (
+                            <>
+                                <Chip size="small" label={`${{ weak: "ضعيفة", medium: "متوسطة", good: "جيدة" }[aiLevel(c.site_ai.score)]} · ${c.site_ai.score}/100`} color={{ weak: "error", medium: "warning", good: "success" }[aiLevel(c.site_ai.score)] as "error" | "warning" | "success"} />
+                                {AI_CHECKS.some((k) => c.site_ai!.checks[k] === "missing") && (
+                                    <>
+                                        <Typography sx={{ fontSize: 13, mt: 0.75 }}>الناقص:</Typography>
+                                        <Box component="ul" sx={{ m: 0, ps: 2.5, fontSize: 13 }}>
+                                            {AI_CHECKS.filter((k) => c.site_ai!.checks[k] === "missing").map((k) => (
+                                                <li key={k}>
+                                                    {AI_LABEL[k]}
+                                                    {k === "allowed" && c.site_ai!.blocked.length > 0 && <> (<bdi>{c.site_ai!.blocked.join(", ")}</bdi>)</>}
+                                                </li>
+                                            ))}
+                                        </Box>
+                                    </>
+                                )}
+                                <Button size="small" variant="outlined" component="a" href={`/prospects?report=${c.id}&kind=ai${import.meta.env.DEV && window.location.search.includes("demo") ? "&demo" : ""}`} {...ext} sx={{ mt: 1 }}>
+                                    تقرير الجاهزية للشركة (PDF)
+                                </Button>
+                            </>
+                        ) : c.website ? (
+                            "لم تُفحص بعد (تُفحص مع «فحص جودة الموقع»)"
+                        ) : (
+                            "لا يوجد موقع"
                         )}
                     </Row>
                     <Row label="الإثراء">

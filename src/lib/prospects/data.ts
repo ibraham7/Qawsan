@@ -487,7 +487,7 @@ export function demoBackend(data: { companies: CompanyRow[]; people: PersonRow[]
         },
         async addCompany(c) {
             const base = data.companies[0];
-            data.companies.unshift({ ...base, ...companyRow(c), id: crypto.randomUUID(), created_at: new Date().toISOString(), address: "", google_maps_url: "", rating: null, rating_count: null, technologies: [], socials: {}, whatsapp: "", search_id: null, enrich_status: "", enriched_at: null, site_score: null, site_issues: [], site_checked_at: null, site_perf: null, site_seo: null, site_a11y: null, site_lcp_ms: null, archived: false });
+            data.companies.unshift({ ...base, ...companyRow(c), id: crypto.randomUUID(), created_at: new Date().toISOString(), address: "", google_maps_url: "", rating: null, rating_count: null, technologies: [], socials: {}, whatsapp: "", search_id: null, enrich_status: "", enriched_at: null, site_score: null, site_issues: [], site_checked_at: null, site_perf: null, site_seo: null, site_a11y: null, site_lcp_ms: null, site_ai: null, archived: false });
         },
         async existingKeys() {
             const out: Existing = { domains: new Set(), phones: new Set(), emails: new Set() };
@@ -497,7 +497,7 @@ export function demoBackend(data: { companies: CompanyRow[]; people: PersonRow[]
         async importCompanies(rows) {
             for (const r of rows) {
                 const base = data.companies[0];
-                data.companies.unshift({ ...base, ...companyRow(r, "csv"), id: crypto.randomUUID(), created_at: new Date().toISOString(), address: "", google_maps_url: "", rating: null, rating_count: null, technologies: [], socials: {}, whatsapp: "", search_id: null, enrich_status: "", enriched_at: null, site_score: null, site_issues: [], site_checked_at: null, site_perf: null, site_seo: null, site_a11y: null, site_lcp_ms: null, lead_score: null, archived: false });
+                data.companies.unshift({ ...base, ...companyRow(r, "csv"), id: crypto.randomUUID(), created_at: new Date().toISOString(), address: "", google_maps_url: "", rating: null, rating_count: null, technologies: [], socials: {}, whatsapp: "", search_id: null, enrich_status: "", enriched_at: null, site_score: null, site_issues: [], site_checked_at: null, site_perf: null, site_seo: null, site_a11y: null, site_lcp_ms: null, site_ai: null, lead_score: null, archived: false });
             }
             return rows.length;
         },
