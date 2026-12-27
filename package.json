@@ -18,6 +18,7 @@
     "test:sending": "node scripts/test-sending.ts",
     "test:smtp": "node scripts/test-smtp.mjs",
     "test:siteaudit": "node scripts/test-siteaudit.ts",
+    "test:aiready": "node scripts/test-aiready.ts",
     "test:priority": "node scripts/test-priority.ts",
     "test:followups": "node scripts/test-followups.ts",
     "test:sitereport": "node scripts/test-sitereport.ts",

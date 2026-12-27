@@ -13,6 +13,8 @@ import {
     TECHNOLOGIES,
 } from "./options.ts";
 import type { Meta } from "./data.ts";
+import { AI_CHECKS, AI_WEIGHT } from "../discovery/aiready.ts";
+import type { AiCheck, AiReady } from "../discovery/aiready.ts";
 import { priority } from "./priority.ts";
 import type { CompanyRow, PersonRow } from "./types.ts";
 
@@ -38,22 +40,30 @@ const TITLES: Record<string, string[]> = {
     Intern: ["Marketing Intern"],
 };
 
+/** a readiness result with these checks passed */
+function demoAi(ok: AiCheck[]): AiReady {
+    const readable = ok.includes("readable");
+    const checks = Object.fromEntries(AI_CHECKS.map((k) => [k, ok.includes(k) ? "ok" : readable || k === "readable" || k === "allowed" ? "missing" : "unknown"])) as AiReady["checks"];
+    const sum = ok.reduce((n, k) => n + AI_WEIGHT[k], 0);
+    return { score: readable ? sum : Math.min(sum, 40), checks, blocked: ok.includes("allowed") ? [] : ["ChatGPT"], pages: 3 };
+}
+
 /** a spread of audit results so the website-quality filters can be tried in demo mode */
-function demoAudit(i: number): Pick<CompanyRow, "site_score" | "site_issues" | "site_checked_at" | "site_perf" | "site_seo" | "site_a11y" | "site_lcp_ms"> {
+function demoAudit(i: number): Pick<CompanyRow, "site_score" | "site_issues" | "site_checked_at" | "site_perf" | "site_seo" | "site_a11y" | "site_lcp_ms" | "site_ai"> {
     const at = new Date(Date.UTC(2026, 10, 12)).toISOString();
     switch (i % 6) {
         case 0:
-            return { site_score: 34, site_issues: ["no_viewport", "no_https", "outdated", "no_booking"], site_checked_at: at, site_perf: 22, site_seo: 61, site_a11y: 70, site_lcp_ms: 6400 };
+            return { site_score: 34, site_issues: ["no_viewport", "no_https", "outdated", "no_booking"], site_checked_at: at, site_perf: 22, site_seo: 61, site_a11y: 70, site_lcp_ms: 6400, site_ai: demoAi(["readable", "services", "contact"]) };
         case 1:
-            return { site_score: 52, site_issues: ["no_viewport", "no_booking", "no_description"], site_checked_at: at, site_perf: 41, site_seo: 74, site_a11y: 80, site_lcp_ms: 4800 };
+            return { site_score: 52, site_issues: ["no_viewport", "no_booking", "no_description"], site_checked_at: at, site_perf: 41, site_seo: 74, site_a11y: 80, site_lcp_ms: 4800, site_ai: demoAi(["readable", "allowed", "services", "contact", "address"]) };
         case 2:
-            return { site_score: 71, site_issues: ["slow_mobile", "no_booking"], site_checked_at: at, site_perf: 47, site_seo: 90, site_a11y: 88, site_lcp_ms: 3900 };
+            return { site_score: 71, site_issues: ["slow_mobile", "no_booking"], site_checked_at: at, site_perf: 47, site_seo: 90, site_a11y: 88, site_lcp_ms: 3900, site_ai: null };
         case 3:
-            return { site_score: 92, site_issues: [], site_checked_at: at, site_perf: 91, site_seo: 96, site_a11y: 94, site_lcp_ms: 1700 };
+            return { site_score: 92, site_issues: [], site_checked_at: at, site_perf: 91, site_seo: 96, site_a11y: 94, site_lcp_ms: 1700, site_ai: demoAi(["readable", "allowed", "identity", "services", "contact", "action", "hours", "address", "faq"]) };
         case 4:
-            return { site_score: null, site_issues: ["unreadable"], site_checked_at: at, site_perf: null, site_seo: null, site_a11y: null, site_lcp_ms: null };
+            return { site_score: null, site_issues: ["unreadable"], site_checked_at: at, site_perf: null, site_seo: null, site_a11y: null, site_lcp_ms: null, site_ai: demoAi(["allowed"]) };
         default:
-            return { site_score: null, site_issues: [], site_checked_at: null, site_perf: null, site_seo: null, site_a11y: null, site_lcp_ms: null };
+            return { site_score: null, site_issues: [], site_checked_at: null, site_perf: null, site_seo: null, site_a11y: null, site_lcp_ms: null, site_ai: null };
     }
 }
 

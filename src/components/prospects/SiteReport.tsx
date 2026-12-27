@@ -1,12 +1,15 @@
 // A one-page website report for a clinic, laid out as an A4 sheet: open it from a company's card, press
 // "طباعة / حفظ PDF" and choose "Save as PDF". The look is fixed (white paper, Qawsan green) whatever the
 // admin theme is, because the sheet is meant to be sent to the clinic. Content: lib/prospects/sitereport.ts.
+// With kind="ai" it shows the AI-readiness sheet instead (any business, Arabic or Turkish): aireport.ts.
 
 import { useEffect, useState } from "react";
-import { Alert, Box, Button, GlobalStyles, LinearProgress, TextField, Typography } from "@mui/material";
+import { Alert, Box, Button, GlobalStyles, LinearProgress, TextField, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
 import PrintRoundedIcon from "@mui/icons-material/PrintRounded";
 
 import type { Backend } from "../../lib/prospects/data";
+import { buildAiReport } from "../../lib/prospects/aireport";
+import type { AiReportModel, ReportLang } from "../../lib/prospects/aireport";
 import { buildReport } from "../../lib/prospects/sitereport";
 import type { Finding, SiteReportModel } from "../../lib/prospects/sitereport";
 import type { CompanyRow } from "../../lib/prospects/types";
@@ -14,19 +17,20 @@ import type { CompanyRow } from "../../lib/prospects/types";
 const C = { ink: "#0B1713", muted: "#5F6B66", line: "#D7E2DD", brand: "#00A86B", deep: "#0E3D2E", soft: "#E8F0EC", bad: "#C0392B", mid: "#B7791F" };
 const LEVEL_COLOR = { weak: C.bad, medium: C.mid, good: C.brand } as const;
 const CONTACT_KEY = "qawsan-report-contact";
+const LANG_KEY = "qawsan-report-lang";
 
-function Ring({ score, color }: { score: number; color: string }) {
+function Ring({ score, color, outOf = "من 100" }: { score: number; color: string; outOf?: string }) {
     const r = 52;
     const len = 2 * Math.PI * r;
     return (
-        <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label={`الدرجة ${score} من 100`}>
+        <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label={`${score} ${outOf}`}>
             <circle cx="70" cy="70" r={r} fill="none" stroke={C.soft} strokeWidth="12" />
             <circle cx="70" cy="70" r={r} fill="none" stroke={color} strokeWidth="12" strokeLinecap="round" strokeDasharray={`${(score / 100) * len} ${len}`} transform="rotate(-90 70 70)" />
             <text x="70" y="68" textAnchor="middle" fontSize="38" fontWeight="700" fill={C.ink}>
                 {score}
             </text>
             <text x="70" y="92" textAnchor="middle" fontSize="13" fill={C.muted}>
-                من 100
+                {outOf}
             </text>
         </svg>
     );
@@ -158,7 +162,82 @@ function Sheet({ company, model, contact }: { company: CompanyRow; model: SiteRe
     );
 }
 
-export default function SiteReport({ backend, id }: { backend: Backend; id: string }) {
+function AiSheet({ company, model, contact }: { company: CompanyRow; model: AiReportModel; contact: string }) {
+    const color = LEVEL_COLOR[model.level];
+    const { t } = model;
+    return (
+        <Box dir={model.dir} lang={model.lang} sx={{ width: "100%", maxWidth: "210mm", mx: "auto", bgcolor: "#fff", color: C.ink, p: { xs: 3, sm: "14mm" }, boxShadow: "0 4px 30px rgba(0,0,0,.25)", borderRadius: "12px", "@media print": { boxShadow: "none", p: 0, maxWidth: "none", borderRadius: 0 } }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2, pb: 2, borderBottom: `2px solid ${C.brand}` }}>
+                <Box component="img" src="/logo/logo.png" alt={t.studio} sx={{ height: 44, width: "auto" }} />
+                <Box sx={{ flex: 1 }}>
+                    <Typography component="h1" sx={{ m: 0, fontSize: 22, fontWeight: 700, color: C.deep, lineHeight: 1.4 }}>
+                        {t.heading(company.name)}
+                    </Typography>
+                    <Typography sx={{ fontSize: 12.5, color: C.muted }}>
+                        <bdi>{company.website || company.domain}</bdi> · {t.checkedOn} <bdi>{model.date}</bdi> · {t.pagesRead(model.pages)}
+                    </Typography>
+                </Box>
+            </Box>
+
+            <Box sx={{ display: "flex", alignItems: "center", gap: 3, mt: 3, flexWrap: "wrap" }}>
+                <Ring score={model.score} color={color} outOf={t.outOf} />
+                <Box sx={{ flex: 1, minWidth: 220 }}>
+                    <Typography sx={{ fontSize: 20, fontWeight: 700, color }}>{model.verdict}</Typography>
+                    <Typography sx={{ fontSize: 13.5, color: C.muted, lineHeight: 1.8, mt: 0.5 }}>{t.intro}</Typography>
+                </Box>
+            </Box>
+
+            <Section title={t.fixes}>{model.fixes.length ? <List items={model.fixes} numbered /> : <Typography sx={{ fontSize: 13.5, color: C.muted }}>{t.noFixes}</Typography>}</Section>
+
+            {model.passed.length > 0 && (
+                <Section title={t.passed}>
+                    <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0.75 }}>
+                        {model.passed.map((p) => (
+                            <Typography key={p} sx={{ fontSize: 13, color: C.ink, breakInside: "avoid" }}>
+                                <Box component="span" sx={{ color: C.brand, fontWeight: 700 }}>
+                                    ✓
+                                </Box>{" "}
+                                {p}
+                            </Typography>
+                        ))}
+                    </Box>
+                </Section>
+            )}
+
+            {model.unknown.length > 0 && (
+                <Section title={t.unknown}>
+                    <Typography sx={{ fontSize: 13, color: C.muted }}>{model.unknown.join(" · ")}</Typography>
+                </Section>
+            )}
+
+            {model.fixes.length > 1 && (
+                <Section title={t.next}>
+                    <Typography sx={{ fontSize: 13.5, color: C.ink, lineHeight: 1.9 }}>{t.nextText}</Typography>
+                </Section>
+            )}
+
+            <Box sx={{ mt: 4, pt: 1.5, borderTop: `1px solid ${C.line}`, display: "flex", justifyContent: "space-between", gap: 2, flexWrap: "wrap", breakInside: "avoid" }}>
+                <Box>
+                    <Typography sx={{ fontSize: 13, fontWeight: 700, color: C.deep }}>{t.studio}</Typography>
+                    <Typography sx={{ fontSize: 12.5, color: C.muted }}>
+                        <bdi>qawsan.website</bdi>
+                    </Typography>
+                    {contact.trim() && <Typography sx={{ fontSize: 12.5, color: C.ink, mt: 0.25 }}>{contact.trim()}</Typography>}
+                </Box>
+                <Typography sx={{ fontSize: 11, color: C.muted, maxWidth: 400, lineHeight: 1.7 }}>{t.footer}</Typography>
+            </Box>
+        </Box>
+    );
+}
+
+export default function SiteReport({ backend, id, kind = "site" }: { backend: Backend; id: string; kind?: "site" | "ai" }) {
+    const [lang, setLang] = useState<ReportLang>(() => {
+        try {
+            return localStorage.getItem(LANG_KEY) === "tr" ? "tr" : "ar";
+        } catch {
+            return "ar";
+        }
+    });
     const [company, setCompany] = useState<CompanyRow | null | undefined>(undefined);
     const [error, setError] = useState("");
     const [contact, setContact] = useState(() => {
@@ -179,7 +258,16 @@ export default function SiteReport({ backend, id }: { backend: Backend; id: stri
         );
     }, [backend, id]);
 
-    const model = company ? buildReport(company) : null;
+    const model = company && kind === "site" ? buildReport(company) : null;
+    const aiModel = company && kind === "ai" ? buildAiReport(company, lang) : null;
+    const changeLang = (v: ReportLang) => {
+        setLang(v);
+        try {
+            localStorage.setItem(LANG_KEY, v);
+        } catch {
+            /* storage unavailable */
+        }
+    };
     const changeContact = (v: string) => {
         setContact(v);
         try {
@@ -203,7 +291,13 @@ export default function SiteReport({ backend, id }: { backend: Backend; id: stri
                     sx={{ flex: 1, minWidth: 240, "& .MuiInputBase-root": { bgcolor: "#fff" } }}
                     slotProps={{ htmlInput: { maxLength: 160 } }}
                 />
-                <Button variant="contained" startIcon={<PrintRoundedIcon />} onClick={() => window.print()} disabled={!model}>
+                {kind === "ai" && (
+                    <ToggleButtonGroup exclusive size="small" value={lang} onChange={(_, v: ReportLang | null) => v && changeLang(v)} aria-label="لغة التقرير" sx={{ bgcolor: "#fff" }}>
+                        <ToggleButton value="ar" sx={{ color: C.ink, "&.Mui-selected": { bgcolor: C.soft, color: C.deep } }}>العربية</ToggleButton>
+                        <ToggleButton value="tr" sx={{ color: C.ink, "&.Mui-selected": { bgcolor: C.soft, color: C.deep } }}>Türkçe</ToggleButton>
+                    </ToggleButtonGroup>
+                )}
+                <Button variant="contained" startIcon={<PrintRoundedIcon />} onClick={() => window.print()} disabled={!model && !aiModel}>
                     طباعة / حفظ PDF
                 </Button>
                 <Button onClick={() => window.close()} sx={{ color: "#fff" }}>
@@ -214,7 +308,9 @@ export default function SiteReport({ backend, id }: { backend: Backend; id: stri
             {error && <Alert severity="error">{error}</Alert>}
             {company === undefined && !error && <LinearProgress />}
             {company === null && <Alert severity="warning">لم أجد هذه الجهة.</Alert>}
-            {company && !model && <Alert severity="info">لا يوجد تقرير لهذه الجهة بعد: اضغط «فحص جودة الموقع» لها في الشركات أولًا (أو تعذّر الحكم على موقعها).</Alert>}
+            {company && kind === "ai" && !aiModel && <Alert severity="info">لم تُفحص جاهزية هذا الموقع للذكاء الاصطناعي بعد: حدّد الجهة في الجدول واضغط «إعادة الفحص» (أو تعذّر فتح موقعها).</Alert>}
+            {company && aiModel && <AiSheet company={company} model={aiModel} contact={contact} />}
+            {company && kind === "site" && !model && <Alert severity="info">لا يوجد تقرير لهذه الجهة بعد: اضغط «فحص جودة الموقع» لها في الشركات أولًا (أو تعذّر الحكم على موقعها).</Alert>}
             {company && model && <Sheet company={company} model={model} contact={contact} />}
         </Box>
     );

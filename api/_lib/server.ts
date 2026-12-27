@@ -128,7 +128,7 @@ export interface Page {
 
 const MAX_BYTES = 1_500_000;
 
-function getOnce(url: URL, timeoutMs: number, method: "GET" | "HEAD" = "GET"): Promise<{ status: number; location?: string; type: string; body: string }> {
+function getOnce(url: URL, timeoutMs: number, method: "GET" | "HEAD" = "GET", accept = /text\/html|application\/xhtml/i): Promise<{ status: number; location?: string; type: string; body: string }> {
     return new Promise((resolve, reject) => {
         const lib = url.protocol === "https:" ? https : http;
         const r = lib.request(
@@ -151,7 +151,7 @@ function getOnce(url: URL, timeoutMs: number, method: "GET" | "HEAD" = "GET"): P
                     res.resume();
                     return resolve({ status, location: res.headers.location, type, body: "" });
                 }
-                if (!/text\/html|application\/xhtml/i.test(type)) {
+                if (!accept.test(type)) {
                     res.resume();
                     return resolve({ status, type, body: "" });
                 }
@@ -243,6 +243,35 @@ export async function fetchForAudit(raw: string, timeoutMs = 9000): Promise<Audi
         return { kind: "unreadable" };
     }
     return { kind: "unreadable" };
+}
+
+/** robots.txt of an origin: its text, "" when the site has none, null when we could not tell */
+export async function fetchRobots(origin: string, timeoutMs = 4500): Promise<string | null> {
+    let url: URL;
+    try {
+        url = new URL("/robots.txt", origin);
+    } catch {
+        return null;
+    }
+    for (let hop = 0; hop < 3; hop++) {
+        if (!/^https?:$/.test(url.protocol) || url.username || url.password) return null;
+        if (url.port && !["80", "443"].includes(url.port)) return null;
+        const literal = url.hostname.replace(/^\[|\]$/g, "");
+        if (net.isIP(literal) && isPrivateAddress(literal)) return null;
+        try {
+            const r = await getOnce(url, timeoutMs, "GET", /^text\/plain/i);
+            if (r.location && hop < 2) {
+                url = new URL(r.location, url);
+                continue;
+            }
+            // no file, or a page served in its place, sets no rules
+            if (r.status === 404 || r.status === 410 || (r.status === 200 && !r.body)) return "";
+            return r.status === 200 ? r.body : null;
+        } catch {
+            return null;
+        }
+    }
+    return null;
 }
 
 /**
