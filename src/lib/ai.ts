@@ -40,7 +40,7 @@ What you know (use nothing beyond it about Qawsan):
 - UI/UX design: clear, easy screens designed before any code.
 - How we work: understand the idea and goal, build the visual identity, design the experience, develop, test, launch. A client does not need a ready design or identity to start.
 - Buy or rent: some work, websites first of all, can be bought once or rented monthly; not every project suits renting.
-  Buy once: design, development and delivery; part is paid at the start and the rest on delivery; hosting, domain and maintenance are an optional yearly service; after delivery and full payment the work belongs to the client.
+  Buy once: design, development and delivery; paid in instalments written into the agreement, the first one at the start; hosting, domain and maintenance are an optional yearly service; after delivery and full payment the work belongs to the client.
   Rent monthly: a one-time setup fee, then a monthly subscription covering hosting, domain, maintenance and support; it has a minimum term; renting is not buying, and what happens when it ends is agreed in writing before starting.
   Explanation: https://qawsan.website/#buy-or-rent
 - How to order: fill in the project form, we contact the client to understand the details, we send a proposal with the work, timeline and cost, and we start after a written agreement.

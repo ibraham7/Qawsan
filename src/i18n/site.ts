@@ -71,7 +71,7 @@ const ar: SiteCopy = {
     list: {
       buy: {
         name: "شراء مرة واحدة",
-        includes: "التصميم والبرمجة والتسليم. تدفع جزءًا عند البدء والباقي عند التسليم. الاستضافة والدومين والصيانة خدمة سنوية اختيارية.",
+        includes: "التصميم والبرمجة والتسليم. تدفع على دفعات مكتوبة في الاتفاق، أولها عند البدء. الاستضافة والدومين والصيانة خدمة سنوية اختيارية.",
         suits: "لمن يريد أن يملك العمل، ويفضّل أن يدفع تكلفته مرة واحدة.",
         end: "بعد التسليم واكتمال الدفع يصبح العمل ملكك. يمكننا متابعة الاستضافة والصيانة، أو تتولاها أنت.",
         cta: "أريد الشراء",
@@ -142,7 +142,7 @@ const en: SiteCopy = {
     list: {
       buy: {
         name: "Buy once",
-        includes: "Design, development and delivery. You pay part at the start and the rest on delivery. Hosting, domain and maintenance are an optional yearly service.",
+        includes: "Design, development and delivery. You pay in instalments written into the agreement, the first one at the start. Hosting, domain and maintenance are an optional yearly service.",
         suits: "Anyone who wants to own the work and prefers to pay for it once.",
         end: "After delivery and full payment the work is yours. We can keep looking after hosting and maintenance, or you can do it yourself.",
         cta: "I want to buy",
@@ -213,7 +213,7 @@ const tr: SiteCopy = {
     list: {
       buy: {
         name: "Tek seferlik satın alma",
-        includes: "Tasarım, geliştirme ve teslim. Bir kısmını başlangıçta, kalanını teslimde ödersiniz. Barındırma, alan adı ve bakım isteğe bağlı yıllık bir hizmettir.",
+        includes: "Tasarım, geliştirme ve teslim. İlki başlangıçta olmak üzere, anlaşmada yazılı taksitlerle ödersiniz. Barındırma, alan adı ve bakım isteğe bağlı yıllık bir hizmettir.",
         suits: "İşin sahibi olmak ve bedelini bir kez ödemek isteyenlere.",
         end: "Teslim ve ödemenin tamamlanmasından sonra iş sizin olur. Barındırma ve bakımı biz sürdürebiliriz ya da siz üstlenebilirsiniz.",
         cta: "Satın almak istiyorum",
