@@ -20,6 +20,7 @@ export { fetchReviews } from "./data/reviews";
 export { MESSAGES } from "./i18n";
 export { LEGAL } from "./i18n/legal";
 export { CLINICS } from "./i18n/clinics";
+export { DEAL_KEYS, SERVICE_KEYS, SITE as SITE_COPY } from "./i18n/site";
 export { LOCALES, LOCALE_META, localizePath } from "./i18n/locales";
 
 export async function render(path: string, projects: Project[], reviews: Review[] = []) {
