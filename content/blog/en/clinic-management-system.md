@@ -47,7 +47,7 @@ Not everyone in the clinic should see everything. Reception manages appointments
 
 ## Off-the-Shelf or Custom-Built?
 
-| | Off-the-Shelf System | Custom System |
+| Comparison | Off-the-Shelf System | Custom System |
 | --- | --- | --- |
 | Getting started | Fast | Takes time for analysis and development |
 | Fit | You adapt to the system | The system adapts to how you work |
@@ -73,4 +73,4 @@ Your answers to these questions are half the project analysis.
 
 Related reading: [What Is an MVP and Why Should Your Digital Project Start with One?](/en/blog/what-is-mvp)
 
-Thinking about a system for your clinic? [Tell us what it needs](/en/start-project), and we'll suggest a scope that starts with what makes a difference from day one.
+Note: we do not currently offer the clinic management system to clinics inside Türkiye. See what we do for clinics on the [clinics page](/en/clinics), and for any other project [tell us what you need](/en/start-project).
