@@ -115,7 +115,8 @@ function Brand({ onClick }: { onClick?: () => void }) {
     <Box
       component="a"
       href={to("/")}
-      aria-label={t.nav.logoAlt}
+      // starts with the words on screen, so voice control finds it by what people see
+      aria-label={dir === "rtl" ? `قوسان QAWSAN — ${t.nav.home}` : `Qawsan STUDIO — ${t.nav.home}`}
       onClick={onClick}
       dir={dir}
       sx={{
@@ -153,6 +154,8 @@ function Brand({ onClick }: { onClick?: () => void }) {
         >
           {dir === "rtl" ? "قوسان" : "Qawsan"}
         </Typography>
+        {/* a real space, so the two lines are read as two words */}
+        {" "}
         <Typography
           component="span"
           sx={{
@@ -286,7 +289,7 @@ function LanguageMenu({ scrolled }: { scrolled: boolean }) {
     <>
       <Button
         id="lang-pill"
-        aria-label={`${t.nav.language}: ${LOCALE_META[locale].name}`}
+        aria-label={`${LOCALE_META[locale].short} — ${t.nav.language}: ${LOCALE_META[locale].name}`}
         aria-haspopup="menu"
         aria-controls={open ? "lang-menu" : undefined}
         aria-expanded={open ? "true" : undefined}
@@ -310,8 +313,9 @@ function LanguageMenu({ scrolled }: { scrolled: boolean }) {
           fontSize: 13,
           fontWeight: 600,
           letterSpacing: "0.06em",
-          "& .MuiButton-startIcon": { m: 0, mr: 0.75 },
-          "& .MuiButton-endIcon": { m: 0, ml: 0.25 },
+          // a gap, not side margins: those ended up on the wrong side in Arabic
+          gap: 0.6,
+          "& .MuiButton-startIcon, & .MuiButton-endIcon": { m: 0 },
           "&:hover": { borderColor: `rgba(${GREEN}, 0.5)`, bgcolor: `rgba(${GREEN}, 0.1)` },
         }}
       >
@@ -428,7 +432,8 @@ function StartButton({ onClick, full = false }: { onClick?: () => void; full?: b
         whiteSpace: "nowrap",
         background: "linear-gradient(135deg, #00D084 0%, #1CE9A4 100%)",
         boxShadow: `0 14px 34px -16px rgba(${GREEN}, 0.75), inset 0 1px 0 rgba(255,255,255,0.35)`,
-        "& .MuiButton-endIcon": { m: 0, ml: 1 },
+        gap: 1,
+        "& .MuiButton-endIcon": { m: 0 },
         "& .MuiButton-endIcon svg": { fontSize: 19, transition: fade(["translate"], 420) },
         // a band of light crosses the button on hover
         "&::after": {

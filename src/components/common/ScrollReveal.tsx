@@ -13,6 +13,8 @@ interface ScrollRevealProps {
     /** `direction` kept for the existing call sites; `variant` is the richer name */
     direction?: "up" | "down" | "left" | "right";
     variant?: Variant;
+    /** as tall as its grid cell, so cards in one row end at the same line */
+    fill?: boolean;
 }
 
 /*
@@ -35,6 +37,7 @@ function ScrollReveal({
     delay = 0,
     direction = "up",
     variant,
+    fill,
 }: ScrollRevealProps) {
     const ref = useRef<HTMLDivElement | null>(null);
     const [isVisible, setIsVisible] = useState(false);
@@ -69,6 +72,7 @@ function ScrollReveal({
         <Box
             ref={ref}
             sx={{
+                height: fill ? "100%" : undefined,
                 opacity: isVisible ? 1 : 0,
                 ...(isVisible
                     ? { translate: "0 0", scale: "1", rotate: "0deg", filter: "blur(0px)" }

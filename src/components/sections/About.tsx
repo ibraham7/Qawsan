@@ -293,7 +293,7 @@ function About() {
         >
           {/* statement */}
           <Box sx={{ gridColumn: { md: "span 7" } }}>
-            <ScrollReveal variant="tilt">
+            <ScrollReveal fill variant="tilt">
               <Cell sx={{ minHeight: { md: 360 }, display: "flex", flexDirection: "column", justifyContent: "center" }}>
                 <Box
                   aria-hidden="true"
@@ -343,7 +343,7 @@ function About() {
                   }}
                 >
                   {t.about.title1}
-                  <Box component="span" sx={{ display: "block", ...(isDark ? shimmerText() : shimmerText("#00A86B", "#00D084")) }}>
+                  <Box component="span" sx={{ display: "block", ...(isDark ? shimmerText() : shimmerText("#006B45", "#009A62")) }}>
                     {t.about.title2}
                   </Box>
                 </Typography>
@@ -367,7 +367,7 @@ function About() {
 
           {/* philosophy */}
           <Box sx={{ gridColumn: { md: "span 5" } }}>
-            <ScrollReveal variant="tilt" delay={120}>
+            <ScrollReveal fill variant="tilt" delay={120}>
               <Cell sx={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 3 }}>
                 <Box sx={{ position: "relative" }}>
                   <Box
@@ -420,7 +420,7 @@ function About() {
           {/* capabilities */}
           {capabilities.map((c, i) => (
             <Box key={c.label} sx={{ gridColumn: { md: "span 4" } }}>
-              <ScrollReveal variant="scale" delay={i * 110}>
+              <ScrollReveal fill variant="scale" delay={i * 110}>
                 <Cell sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
                   <Box sx={{ position: "relative" }}>{c.art}</Box>
                   <Box sx={{ position: "relative" }}>

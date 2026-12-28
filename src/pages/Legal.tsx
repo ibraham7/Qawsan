@@ -22,14 +22,14 @@ function inline(text: string): ReactNode {
   return text.split(/(\{email\}|https?:\/\/[^\s]+)/).map((part, i) => {
     if (part === "{email}") {
       return (
-        <Box key={i} component="a" href={`mailto:${LEGAL_EMAIL}`} dir="ltr" sx={{ color: "primary.main" }}>
+        <Box key={i} component="a" href={`mailto:${LEGAL_EMAIL}`} dir="ltr" sx={{ color: "primary.main", textDecoration: "underline", textUnderlineOffset: "4px" }}>
           {LEGAL_EMAIL}
         </Box>
       );
     }
     if (/^https?:\/\//.test(part)) {
       return (
-        <Box key={i} component="a" href={part} target="_blank" rel="noopener noreferrer" dir="ltr" sx={{ color: "primary.main", wordBreak: "break-all" }}>
+        <Box key={i} component="a" href={part} target="_blank" rel="noopener noreferrer" dir="ltr" sx={{ color: "primary.main", textDecoration: "underline", textUnderlineOffset: "4px", wordBreak: "break-all" }}>
           {part}
         </Box>
       );

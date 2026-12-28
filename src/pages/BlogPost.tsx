@@ -24,7 +24,7 @@ const articleSx = {
   "& h3": { fontSize: { xs: 19, md: 21 }, fontWeight: 600, lineHeight: 1.6, mt: 4, mb: 1.5 },
   "& p": { my: 2, color: "text.secondary" },
   "& strong": { color: "text.primary", fontWeight: 600 },
-  "& a": { color: "primary.main", textUnderlineOffset: "4px" },
+  "& a": { color: "primary.main", textDecoration: "underline", textUnderlineOffset: "4px" },
   "& ul, & ol": { my: 2, pl: 3, pr: 0, color: "text.secondary" },
   "& li": { my: 1 },
   "& li::marker": { color: "primary.main" },

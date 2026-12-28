@@ -101,7 +101,7 @@ function ConsentBanner() {
         maxHeight: "calc(100vh - 24px)",
         overflowY: "auto",
         outline: "none",
-        p: { xs: 2.5, md: 3.5 },
+        p: { xs: 2, md: 3.5 },
         borderRadius: 3,
         border: "1px solid",
         borderColor: "divider",
@@ -109,9 +109,9 @@ function ConsentBanner() {
         boxShadow: "0 24px 64px -20px rgba(0,0,0,0.55)",
       }}
     >
-      <Typography sx={{ fontSize: { xs: 19, md: 22 }, fontWeight: 700, mb: 1 }}>{c.title}</Typography>
-      <Typography sx={{ fontSize: { xs: 14.5, md: 16 }, lineHeight: 1.9, color: "text.secondary" }}>{c.text}</Typography>
-      <Box sx={{ mt: 1, display: "flex", flexWrap: "wrap", gap: 2, fontSize: 13.5 }}>
+      <Typography sx={{ fontSize: { xs: 17, md: 22 }, fontWeight: 700, mb: { xs: 0.5, md: 1 } }}>{c.title}</Typography>
+      <Typography sx={{ fontSize: { xs: 13, md: 16 }, lineHeight: { xs: 1.65, md: 1.9 }, color: "text.secondary" }}>{c.text}</Typography>
+      <Box sx={{ mt: { xs: 0.5, md: 1 }, display: "flex", flexWrap: "wrap", gap: 2, fontSize: { xs: 13, md: 13.5 } }}>
         {[
           { label: legal.cookies, href: to("/cookies") },
           { label: legal.privacy, href: to("/privacy") },
@@ -156,7 +156,7 @@ function ConsentBanner() {
       )}
 
       {/* accept is the big button; reject and customize are smaller but still plain to see */}
-      <Box sx={{ display: "grid", gap: 1.25, mt: 2.5 }}>
+      <Box sx={{ display: "grid", gap: { xs: 0.75, md: 1.25 }, mt: { xs: 1.25, md: 2.5 } }}>
         {details && (
           <Button
             variant="contained"
@@ -171,7 +171,7 @@ function ConsentBanner() {
           variant={details ? "outlined" : "contained"}
           size="large"
           onClick={() => choose({ analytics: true, marketing: true })}
-          sx={{ py: 1.4, fontSize: 16, fontWeight: 700 }}
+          sx={{ py: { xs: 0.9, md: 1.4 }, fontSize: { xs: 15, md: 16 }, fontWeight: 700 }}
         >
           {c.acceptAll}
         </Button>
