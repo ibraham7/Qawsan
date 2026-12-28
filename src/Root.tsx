@@ -18,6 +18,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Review = lazy(() => import("./pages/Review"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Clinics = lazy(() => import("./pages/Clinics"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 const Assistant = lazy(() => import("./components/common/Assistant"));
 
 interface RootProps {
@@ -47,6 +48,24 @@ function Root({ path, cache }: RootProps) {
     document.documentElement.lang = locale;
     document.documentElement.dir = dir;
   }, [locale, dir]);
+
+  // the live app replaces the prerendered copy, which loses the jump to /#section. Repeat it, and
+  // again while the page is still settling, until the visitor starts moving by themselves
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    const settling = new ResizeObserver(jump);
+    settling.observe(document.body);
+    const stop = () => {
+      settling.disconnect();
+      clearTimeout(timer);
+      for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) window.removeEventListener(event, stop);
+    };
+    const timer = setTimeout(stop, 2500);
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) window.addEventListener(event, stop, { passive: true });
+    return stop;
+  }, []);
 
   const handleToggleTheme = () => {
     setMode((current) => {
@@ -118,6 +137,10 @@ function Root({ path, cache }: RootProps) {
           ) : isStartProject ? (
             <Suspense fallback={null}>
               <StartProject mode={mode} onToggleTheme={handleToggleTheme} />
+            </Suspense>
+          ) : route !== "/" ? (
+            <Suspense fallback={null}>
+              <NotFound mode={mode} onToggleTheme={handleToggleTheme} />
             </Suspense>
           ) : (
             <App mode={mode} onToggleTheme={handleToggleTheme} />
