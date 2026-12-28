@@ -6,7 +6,7 @@ const tr: LegalText = {
     terms: "Kullanım Şartları",
     cookies: "Çerez Politikası",
     updatedLabel: "Son güncelleme",
-    updatedDate: "5 Aralık 2026",
+    updatedDate: "29 Aralık 2026",
     contents: "İçindekiler",
     note: "Bu metin sitenin bugün fiilen yaptıklarını anlatır ve hukuki danışmanlık değildir. Sorunuz varsa {email} adresine yazın.",
     openCookieSettings: "Çerez ayarları",
@@ -23,7 +23,7 @@ const tr: LegalText = {
         id: "who",
         title: "Biz kimiz",
         paragraphs: [
-          "Qawsan Studio, kurucusu tarafından Türkiye’den yürütülen bireysel bir projedir; web siteleri ve özel sistemler geliştirir, kullanıcı arayüzü ve dijital kimlik tasarlar. Henüz bir şirket olarak tescil edilmemiştir ve bu politikadaki verilerden sorumlu taraftır.",
+          "Qawsan Studio, kurucusu tarafından Türkiye’den yürütülen bireysel bir projedir; web siteleri, online mağazalar, uygulamalar ve özel sistemler geliştirir, otomasyon ve yapay zekâ üzerine çalışır, kullanıcı arayüzü ve marka kimliği tasarlar. Henüz bir şirket olarak tescil edilmemiştir ve bu politikadaki verilerden sorumlu taraftır.",
           "Gizlilik iletişimi: {email}",
         ],
       },
@@ -32,7 +32,7 @@ const tr: LegalText = {
         title: "Topladığımız veriler",
         paragraphs: ["Yalnızca aşağıdaki amaçların her biri için gerekeni topluyoruz:"],
         list: [
-          "“Projenizi başlatın” formu: adınız, şirketiniz (isteğe bağlı), e-postanız, WhatsApp numaranız, proje türü, yazdığınız açıklama, özellikler ve referanslar, bütçe ve süre aralığı, tercih ettiğiniz iletişim yöntemi ve verilerin işlenmesine onayınız.",
+          "“Projenizi başlatın” formu: adınız, şirketiniz (isteğe bağlı), e-postanız, WhatsApp numaranız, proje türü, satın alma veya kiralama tercihiniz (isteğe bağlı), yazdığınız açıklama, özellikler ve referanslar, bütçe ve süre aralığı, tercih ettiğiniz iletişim yöntemi ve verilerin işlenmesine onayınız.",
           "Değerlendirme formu: adınız, unvanınız veya kurumunuz (isteğe bağlı), yıldız puanı, yorum metni, sayfa dili ve yayımlanmasına onayınız.",
           "Formları kötüye kullanımdan korumak: gizli bir alan, formun doldurulma süresi ve denemeleri sınırlamak için kısa süre kullandığımız, kayıtlarımızda saklamadığımız IP adresiniz.",
           "Barındırma sağlayıcısının her ziyarette aldığı teknik veriler: IP adresi, tarayıcı türü ve istenen sayfa gibi. Siteyi çalıştırmak ve korumak içindir.",
@@ -46,7 +46,7 @@ const tr: LegalText = {
         title: "Verilerinizi nasıl kullanıyoruz",
         list: [
           "Proje talebinize yanıt vermek, seçtiğiniz yöntemle size ulaşmak ve uygun bir teklif hazırlamak.",
-          "Değerlendirmenizi gönderdiğiniz anda, yazdığınız ad, unvan ve metinle sitede yayımlamak. Gizleyebilir veya silebiliriz; siz de bunu isteyebilirsiniz.",
+          "Değerlendirmenizi inceledikten sonra, yazdığınız ad, unvan ve metinle sitede yayımlamak. Gizleyebilir veya silebiliriz; siz de bunu isteyebilirsiniz.",
           "Sitenin nasıl kullanıldığını anlamak ve geliştirmek (onayınızla).",
           "Facebook ve Instagram reklamlarımızın sonuçlarını ölçmek (onayınızla).",
           "Siteyi ve formları spam ve kötüye kullanımdan korumak.",
@@ -77,7 +77,7 @@ const tr: LegalText = {
         id: "sharing",
         title: "Paylaşım",
         paragraphs: [
-          "Verilerinizi satmıyoruz. Yalnızca siteyi çalıştırmak ve talebinizi işlemek için yukarıdaki sağlayıcılarla veya yasaların gerektirdiği hallerde paylaşırız. Gönderdiğiniz değerlendirme sitede herkese açık olur.",
+          "Verilerinizi satmıyoruz. Yalnızca siteyi çalıştırmak ve talebinizi işlemek için yukarıdaki sağlayıcılarla veya yasaların gerektirdiği hallerde paylaşırız. Gönderdiğiniz değerlendirme, inceleyip yayımladıktan sonra sitede herkese açık olur.",
         ],
       },
       {
@@ -141,7 +141,7 @@ const tr: LegalText = {
         id: "about",
         title: "Site ve hizmetler hakkında",
         paragraphs: [
-          "Site, henüz şirket olarak tescil edilmemiş bireysel bir proje olan Qawsan Studio’nun tanıtım yüzüdür; web sitesi geliştirme, özel sistem ve platform geliştirme ile arayüz (UI/UX) ve dijital kimlik tasarımı sunar.",
+          "Site, henüz şirket olarak tescil edilmemiş bireysel bir proje olan Qawsan Studio’nun tanıtım yüzüdür; web sitesi, online mağaza, uygulama ve özel sistem geliştirme, otomasyon ve yapay zekâ ile arayüz (UI/UX) ve marka kimliği tasarımı sunar.",
           "Site işlerimizi ve blogumuzu gösterir; proje talebi veya değerlendirme göndermenizi sağlar.",
         ],
       },
@@ -197,7 +197,7 @@ const tr: LegalText = {
         id: "reviews",
         title: "Değerlendirmeler",
         paragraphs: [
-          "Değerlendirme göndererek, adınız, unvanınız ve metninizle sitede yayımlanmasına izin verirsiniz ve bunun gerçek görüşünüz olduğunu onaylarsınız. Gönderilir gönderilmez görünür; bu şartlara aykırıysa gizleyebilir veya silebiliriz.",
+          "Değerlendirme göndererek, adınız, unvanınız ve metninizle sitede yayımlanmasına izin verirsiniz ve bunun gerçek görüşünüz olduğunu onaylarsınız. Yalnızca incelememizden sonra görünür; yayımlamamayı seçebilir, bu şartlara aykırıysa gizleyebilir veya silebiliriz.",
         ],
       },
       {

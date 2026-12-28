@@ -2,16 +2,16 @@ import type { Messages } from "./ar";
 
 const tr: Messages = {
   meta: {
-    title: "Qawsan Studio — Fikirden Dijital Ürüne",
+    title: "Qawsan Studio — Her Sektör İçin Web Siteleri, Uygulamalar ve Sistemler",
     description:
-      "Qawsan; web siteleri, özel yazılımlar, UI/UX tasarımları ve marka kimlikleri tasarlayıp geliştiren bir dijital stüdyo — fikirden dijital ürüne.",
+      "Qawsan her sektör için yazılım geliştirir: web siteleri, online mağazalar, mobil uygulamalar, özel sistemler, otomasyon ve yapay zekâ, marka kimliği ve UI/UX tasarımı.",
     ogTitle: "Qawsan Studio",
     ogDescription:
-      "Fikirden dijital ürüne: web siteleri, özel yazılım, UI/UX ve marka kimliği.",
+      "Her sektör için yazılım: web siteleri, online mağazalar, uygulamalar, özel sistemler, otomasyon ve yapay zekâ, marka kimliği.",
     ogImageAlt: "Qawsan Studio logosu",
     startTitle: "Projenizi Başlatın | Qawsan Studio",
     startDescription:
-      "Fikrinizi bize anlatın: proje türü, bütçe ve süre. Qawsan ekibi, fikrinizi bir web sitesine, sisteme ya da eksiksiz bir dijital ürüne dönüştürmek için sizinle iletişime geçsin.",
+      "Fikrinizi bize anlatın: web sitesi, mağaza, uygulama, sistem veya marka kimliği; satın alma ya da kiralama. Ayrıntıları anlamak için size ulaşır ve bir teklif göndeririz.",
     blogTitle: "Blog | Qawsan Studio",
     blogDescription:
       "Qawsan Blog: iş sahipleri, tasarımcılar ve geliştiriciler için web sitesi ve sistem geliştirme, kullanıcı deneyimi ve marka kimliği üzerine pratik rehberler.",
@@ -36,10 +36,10 @@ const tr: Messages = {
   },
 
   hero: {
-    eyebrow: "Dijital Stüdyo",
+    eyebrow: "Her sektör için yazılım",
     title1: "Fikirden",
     title2: "dijital ürüne.",
-    lead: "Fikirle başlayan, marka ve tasarımdan geçerek geliştirme ve lansmana uzanan eksiksiz dijital deneyimler inşa ediyoruz.",
+    lead: "Web siteleri, online mağazalar, uygulamalar ve özel sistemler geliştiriyor, işleri yapay zekâ ile otomatikleştiriyor, marka kimliği ve arayüz tasarlıyoruz. Sektörünüz ne olursa olsun.",
     cta: "Projenizi Başlatın",
     secondary: "Projelerimizi İnceleyin",
   },
@@ -56,6 +56,8 @@ const tr: Messages = {
       test: "Her detayı test edip iyileştiriyoruz.",
       launch: "Ürünü kullanıcılarıyla buluşturuyoruz.",
     },
+    prev: "Önceki aşama",
+    next: "Sonraki aşama",
   },
 
   projects: {
@@ -79,34 +81,11 @@ const tr: Messages = {
     title2: "detaylarda başlar.",
     lead: "Tasarımı teknolojiyle buluşturarak net, tutarlı ve büyümeye hazır ürünler ortaya koyuyoruz.",
     stats: {
-      projects: { value: 10, label: "proje şu anda internette yayında", sub: "sistemler, web siteleri ve mağazalar" },
-      sectors: { label: "Çalıştığımız sektörler", items: ["Sağlık", "Satış", "Eğitim", "Online mağazalar", "Kurumsal siteler", "Dijital platformlar"] },
+      projects: {
+        label: () => "ziyaret edebileceğiniz yayında proje",
+        sub: "bağlantıları Projeler bölümünde",
+      },
       satisfaction: { label: "Müşteri memnuniyeti", sub: "değerlendirmelerine göre" },
-    },
-    pick: {
-      label: "Neler kazanırsınız",
-      title: "Sizin için ne inşa edelim?",
-      lead: "Bizimle neler elde edeceğinizi görmek için proje türünüzü seçin.",
-      cta: "Bu projeyi başlat",
-      note: "Fikrinizi bize yazın, size dönelim.",
-      options: [
-        {
-          label: "İşletmeniz için web sitesi",
-          items: ["Markanızı yansıtan, her cihazda çalışan bir tasarım", "Google'da ve yapay zekâ yanıtlarında görünür", "Türkçe ve isterseniz başka dillerde"],
-        },
-        {
-          label: "İşinizi yönetecek bir sistem",
-          items: ["Sizin çalışma şeklinize göre tasarlanmış ekranlar", "Her ekip üyesi için göreve göre yetkiler", "İlk bakışta anlayacağınız raporlar"],
-        },
-        {
-          label: "Fikriniz için platform veya uygulama",
-          items: ["Fikri test etmek için odaklı bir ilk sürümle başlıyoruz", "Tasarım, yazılım ve lansman tek ekipte", "İş tuttuğunda sizinle birlikte büyür"],
-        },
-        {
-          label: "Marka kimliği",
-          items: ["Net bir kullanım rehberiyle logo, renk ve yazı tipleri", "Web sitenize ve paylaşımlarınıza uygulanır", "Sizi rakiplerinizden ayıran bir kimlik"],
-        },
-      ],
     },
   },
 
@@ -131,7 +110,7 @@ const tr: Messages = {
     ratingLabels: ["Zayıf", "Orta", "İyi", "Çok iyi", "Mükemmel"],
     name: "Ad",
     role: "Unvan veya şirket (isteğe bağlı)",
-    rolePlaceholder: "ör. Klinik sahibi",
+    rolePlaceholder: "ör. Mağaza müdürü",
     text: "Görüşünüz",
     consent: "Görüşümün ve adımın Qawsan web sitesinde yayımlanmasını kabul ediyorum.",
     submit: "Değerlendirmeyi Gönder",
@@ -152,11 +131,11 @@ const tr: Messages = {
   about: {
     title1: "Fikirlerin hak ettiği",
     title2: "deneyimleri tasarlıyoruz.",
-    p1: "Qawsan, tasarım ile teknolojiyi bir araya getirerek fikirle başlayıp gerçek bir ürünle sonuçlanan dijital deneyimler ve ürünler geliştiren bir dijital stüdyodur.",
+    p1: "Qawsan, tasarım ile teknolojiyi bir araya getirerek insanların işinde güvendiği yazılımlar geliştirir: her sektör için, fikirden yayına kadar web siteleri, mağazalar, uygulamalar ve sistemler.",
     p2: "İyi tasarımın teknolojiden ayrı düşünülemeyeceğine ve başarılı bir ürünün her aşamada net bir vizyona ihtiyaç duyduğuna inanıyoruz: görsel kimlikten kullanıcı deneyimine, geliştirmeden test ve lansmana kadar.",
-    design: "Kimlik ve görsel deneyimler",
-    development: "Gelişmiş dijital ürünler",
-    experience: "Net ve bütünlüklü bir deneyim",
+    design: "Marka kimliği ve anlaşılır arayüzler",
+    development: "Web siteleri, mağazalar, uygulamalar ve sistemler",
+    experience: "Her cihazda kolay kullanım",
   },
 
   cta: {
@@ -166,17 +145,23 @@ const tr: Messages = {
     button: "Projenizi Başlatın",
   },
 
+  notFound: {
+    title: "Bu sayfa bulunamadı",
+    text: "Bağlantı değişmiş veya yanlış yazılmış olabilir.",
+    home: "Ana sayfa",
+  },
+
   footer: {
     tagline: "Fikirden ürüne.",
     links: "Bağlantılar",
     services: "Hizmetlerimiz",
     contact: "Bize Ulaşın",
-    identity: "Marka Kimliği",
-    uiux: "UI / UX",
-    development: "Yazılım Geliştirme",
-    products: "Dijital Ürünler",
+    clinics: "Klinikler sayfası",
+    email: "E-posta",
+    legal: "Yasal bağlantılar",
+    rights: "Tüm hakları saklıdır.",
     rate: "Deneyiminizi değerlendirin",
-    motto: "Fikirleri şekillendiriyor, deneyimler inşa ediyoruz.",
+    motto: "Her sektör için yazılım.",
     cookies: "Çerez ayarları",
   },
 
@@ -226,6 +211,7 @@ const tr: Messages = {
     whatsapp: "Ülke kodlu WhatsApp numarası",
     whatsappPlaceholder: "+90 532 123 45 67",
     projectType: "Proje türü",
+    dealType: "Satın alma mı, kiralama mı? (isteğe bağlı)",
     description: "Proje açıklaması",
     features: "İstenen özellikler (isteğe bağlı)",
     references: "Bağlantılar veya benzer örnekler (isteğe bağlı)",
@@ -250,11 +236,8 @@ const tr: Messages = {
     ],
     close: "Kapat",
     options: {
-      website: "Web sitesi geliştirme",
-      software: "Özel yazılım",
-      uiux: "UI/UX tasarımı",
-      branding: "Marka kimliği",
       other: "Diğer / Henüz emin değilim",
+      unsure: "Henüz karar vermedim",
       lt500: "$500'ün altında",
       "500-1000": "$500 – $1.000",
       "1000-3000": "$1.000 – $3.000",
@@ -275,6 +258,7 @@ const tr: Messages = {
       email: "Geçerli bir e-posta adresi girin",
       whatsapp: "Numarayı ülke koduyla girin, ör. +905321234567",
       project_type: "Bir proje türü seçin",
+      deal_type: "Satın alma veya kiralamayı seçin ya da boş bırakın",
       description_short: "Projenizi kısaca açıklayın (en az 20 karakter)",
       description_long: "Açıklama çok uzun",
       budget: "Bir bütçe seçin",

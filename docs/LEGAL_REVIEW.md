@@ -9,8 +9,8 @@ only what the site really does today. They are **not a final legal review**. Tex
 | Area | Fact |
 |---|---|
 | Hosting | Vercel (site + serverless functions in `api/`) |
-| Project request form | name, company, email, WhatsApp, project type, description, features, references, budget, timeline, contact method, consent. Saved to **Google Sheets** (service account), email via **Resend** |
-| Review form | name, role, rating, text, locale. Saved to **Supabase**, **published immediately**, email via Resend |
+| Project request form | name, company, email, WhatsApp, project type, buy or rent (optional), description, features, references, budget, timeline, contact method, consent. Saved to **Google Sheets** (service account), email via **Resend** |
+| Review form | name, role, rating, text, locale. Saved to **Supabase** as pending, **shown only after approval in /admin**, email via Resend |
 | Anti-spam | hidden field, time taken to fill, IP used for an in-memory rate limit (not stored by the app) |
 | Database | Supabase (reviews, projects shown, admin sign-in) |
 | Fonts | Google Fonts, loaded on every page **regardless of consent** (Google receives the IP) |

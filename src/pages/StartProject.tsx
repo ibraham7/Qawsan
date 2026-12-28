@@ -25,6 +25,8 @@ import {
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 
 import { useI18n } from "../i18n";
+import { SITE } from "../i18n/site";
+import type { DealKey, ServiceKey } from "../i18n/site";
 import { trackLead, trackSelectService, trackStartProject } from "../lib/analytics";
 
 import Navbar from "../components/layout/Navbar";
@@ -33,6 +35,7 @@ import Footer from "../components/layout/Footer";
 import {
   BUDGETS,
   CONTACT_METHODS,
+  DEAL_TYPES,
   LIMITS,
   PROJECT_TYPES,
   TIMELINES,
@@ -51,6 +54,7 @@ const EMPTY: StartProjectPayload = {
   email: "",
   whatsapp: "",
   projectType: "",
+  dealType: "",
   description: "",
   features: "",
   references: "",
@@ -61,6 +65,17 @@ const EMPTY: StartProjectPayload = {
   website: "",
   elapsed: 0,
 };
+
+/** links such as /start-project?type=store&deal=rent arrive with the choice already made */
+function initialValues(): StartProjectPayload {
+  if (typeof window === "undefined") return EMPTY;
+  const query = new URLSearchParams(window.location.search);
+  const pick = (list: readonly { value: string }[], name: string) => {
+    const value = query.get(name) ?? "";
+    return list.some((i) => i.value === value) ? value : "";
+  };
+  return { ...EMPTY, projectType: pick(PROJECT_TYPES, "type"), dealType: pick(DEAL_TYPES, "deal") };
+}
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -85,8 +100,13 @@ function StartProject({ mode, onToggleTheme }: Props) {
   const { t, to, locale } = useI18n();
   // validation returns codes; show them in the page language
   const message = (code?: string) => (code ? t.form.errors[code] ?? code : undefined);
-  const option = (o: { value: string; label: string }) => t.form.options[o.value] ?? o.label;
-  const [values, setValues] = useState<StartProjectPayload>(EMPTY);
+  const site = SITE[locale];
+  const option = (o: { value: string; label: string }) =>
+    site.services.list[o.value as ServiceKey]?.name ??
+    site.deals.list[o.value as DealKey]?.name ??
+    t.form.options[o.value] ??
+    o.label;
+  const [values, setValues] = useState<StartProjectPayload>(initialValues);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [ref, setRef] = useState("");
@@ -200,9 +220,10 @@ function StartProject({ mode, onToggleTheme }: Props) {
   );
 
   const select = (
-    key: "projectType" | "budget" | "timeline",
+    key: "projectType" | "dealType" | "budget" | "timeline",
     label: string,
-    list: readonly { value: string; label: string }[]
+    list: readonly { value: string; label: string }[],
+    required = true
   ) => (
     <TextField
       select
@@ -212,7 +233,7 @@ function StartProject({ mode, onToggleTheme }: Props) {
       onChange={(e) => set(key, e.target.value)}
       error={!!errors[key]}
       helperText={message(errors[key])}
-      required
+      required={required}
       fullWidth
     >
       {list.map((i) => (
@@ -378,7 +399,10 @@ function StartProject({ mode, onToggleTheme }: Props) {
                 {t.form.sectionProject}
               </Typography>
               <Box sx={{ display: "grid", gap: 2 }}>
-                {select("projectType", t.form.projectType, PROJECT_TYPES)}
+                <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" } }}>
+                  {select("projectType", t.form.projectType, PROJECT_TYPES)}
+                  {select("dealType", t.form.dealType, DEAL_TYPES, false)}
+                </Box>
                 {area("description", t.form.description, 4, true)}
                 {area("features", t.form.features, 2)}
                 {area("references", t.form.references, 2)}
@@ -475,7 +499,7 @@ function StartProject({ mode, onToggleTheme }: Props) {
                 borderRadius: 2,
                 fontWeight: 600,
                 fontSize: 16,
-                color: "background.default",
+                color: "primary.contrastText",
               }}
             >
               {status === "sending" ? (

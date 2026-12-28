@@ -3,6 +3,9 @@ import { Box } from "@mui/material";
 import Navbar from "./components/layout/Navbar";
 import Hero from "./components/sections/Hero";
 import Services from "./components/sections/Services";
+import Process from "./components/sections/Process";
+import Deals from "./components/sections/Deals";
+import Faq from "./components/sections/Faq";
 import Projects from "./components/sections/Projects";
 import WhyQawsan from "./components/sections/WhyQawsan";
 import Reviews from "./components/sections/Reviews";
@@ -402,10 +405,14 @@ function App({
 
           <Hero />
 
-          {/* SERVICES */}
+          {/* SERVICES: what we build */}
+
+          <Services />
+
+          {/* PROCESS: how we build it */}
 
           <ScrollReveal direction="up">
-            <Services />
+            <Process />
           </ScrollReveal>
 
           {/* PROJECTS */}
@@ -426,6 +433,10 @@ function App({
             <WhyQawsan />
           </ScrollReveal>
 
+          {/* BUY OR RENT */}
+
+          <Deals />
+
           {/* REVIEWS: only renders when there are reviews */}
 
           <Reviews />
@@ -438,6 +449,10 @@ function App({
           >
             <About />
           </ScrollReveal>
+
+          {/* HOW TO ORDER, QUESTIONS */}
+
+          <Faq />
 
           {/* CTA */}
 
