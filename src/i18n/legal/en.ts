@@ -6,7 +6,7 @@ const en: LegalText = {
     terms: "Terms of Use",
     cookies: "Cookie Policy",
     updatedLabel: "Last updated",
-    updatedDate: "5 December 2026",
+    updatedDate: "29 December 2026",
     contents: "Contents",
     note: "This text describes what the site actually does today and is not legal advice. If you have a question, write to {email}.",
     openCookieSettings: "Cookie settings",
@@ -23,7 +23,7 @@ const en: LegalText = {
         id: "who",
         title: "Who we are",
         paragraphs: [
-          "Qawsan Studio is an individual project run by its founder from Türkiye. It builds websites and custom systems and designs user interfaces and digital identities. It is not registered as a company yet, and it is the party responsible for the data described in this policy.",
+          "Qawsan Studio is an individual project run by its founder from Türkiye. It builds websites, online stores, apps and custom systems, works on automation and AI, and designs user interfaces and brand identities. It is not registered as a company yet, and it is the party responsible for the data described in this policy.",
           "Privacy contact: {email}",
         ],
       },
@@ -32,7 +32,7 @@ const en: LegalText = {
         title: "Data we collect",
         paragraphs: ["We collect only what each purpose below needs:"],
         list: [
-          "“Start your project” form: your name, company (optional), email, WhatsApp number, project type, the description, features and references you write, budget and timeline ranges, preferred contact method, and your consent to processing.",
+          "“Start your project” form: your name, company (optional), email, WhatsApp number, project type, whether you prefer to buy or rent (optional), the description, features and references you write, budget and timeline ranges, preferred contact method, and your consent to processing.",
           "Review form: your name, role or company (optional), star rating, review text, page language, and your consent to publish.",
           "Protecting the forms from abuse: a hidden field, how long the form took to fill in, and your IP address, which we use briefly to limit attempts and do not keep in our records.",
           "Technical data that our hosting provider receives on every visit, such as IP address, browser type and the page requested, to run and protect the site.",
@@ -46,7 +46,7 @@ const en: LegalText = {
         title: "How we use your data",
         list: [
           "To reply to your project request, contact you the way you chose and prepare a suitable proposal.",
-          "To publish your review on the site as soon as you send it, with the name, role and text you wrote. We can hide or delete it, and you can ask us to.",
+          "To publish your review on the site after we have checked it, with the name, role and text you wrote. We can hide or delete it, and you can ask us to.",
           "To understand how the site is used and improve it (with your consent).",
           "To measure how our Facebook and Instagram ads perform (with your consent).",
           "To protect the site and forms from spam and abuse.",
@@ -77,7 +77,7 @@ const en: LegalText = {
         id: "sharing",
         title: "Sharing",
         paragraphs: [
-          "We do not sell your data. We share it only with the providers above to run the site and handle your request, or when the law requires it. A review you send becomes public on the site.",
+          "We do not sell your data. We share it only with the providers above to run the site and handle your request, or when the law requires it. A review you send becomes public on the site once we have checked and published it.",
         ],
       },
       {
@@ -141,7 +141,7 @@ const en: LegalText = {
         id: "about",
         title: "About the site and services",
         paragraphs: [
-          "The site is the public face of Qawsan Studio, an individual project not yet registered as a company, which offers website development, custom systems and platforms, and UI/UX and digital identity design.",
+          "The site is the public face of Qawsan Studio, an individual project not yet registered as a company, which offers websites, online stores, apps and custom systems, automation and AI, and UI/UX and brand identity design.",
           "The site shows our work and our blog and lets you send a project request or a review.",
         ],
       },
@@ -197,7 +197,7 @@ const en: LegalText = {
         id: "reviews",
         title: "Reviews",
         paragraphs: [
-          "By sending a review you allow us to publish it on the site with your name, role and text, and you confirm that it is your honest opinion. It appears as soon as it is sent, and we may hide or delete it if it breaks these terms.",
+          "By sending a review you allow us to publish it on the site with your name, role and text, and you confirm that it is your honest opinion. It appears only after we have checked it, and we may decline, hide or delete it if it breaks these terms.",
         ],
       },
       {

@@ -1,9 +1,21 @@
+/** the services of src/i18n/site.ts (same keys, checked by scripts/test-site.ts) plus "other" */
 export const PROJECT_TYPES = [
-  { value: "website", label: "تطوير موقع (Website Development)" },
-  { value: "software", label: "برمجيات مخصصة (Custom Software)" },
-  { value: "uiux", label: "تصميم UI/UX" },
-  { value: "branding", label: "هوية بصرية (Branding)" },
+  { value: "website", label: "موقع إلكتروني" },
+  { value: "store", label: "متجر إلكتروني" },
+  { value: "app", label: "تطبيق جوال" },
+  { value: "software", label: "نظام مخصص" },
+  { value: "automation", label: "أتمتة وذكاء اصطناعي" },
+  { value: "aiready", label: "الجاهزية للذكاء الاصطناعي" },
+  { value: "branding", label: "هوية بصرية" },
+  { value: "uiux", label: "تصميم واجهات UI/UX" },
   { value: "other", label: "أخرى / لست متأكدًا" },
+] as const;
+
+/** optional: does the client want to buy the work or rent it monthly? */
+export const DEAL_TYPES = [
+  { value: "buy", label: "شراء مرة واحدة" },
+  { value: "rent", label: "إيجار شهري" },
+  { value: "unsure", label: "لم يقرر بعد" },
 ] as const;
 
 export const BUDGETS = [
@@ -43,6 +55,8 @@ export interface StartProjectPayload {
   email: string;
   whatsapp: string;
   projectType: string;
+  /** "" when the client left it out */
+  dealType: string;
   description: string;
   features: string;
   references: string;
@@ -79,6 +93,7 @@ export function validate(p: StartProjectPayload): FieldErrors {
   if (!PHONE_RE.test(p.whatsapp.trim()))
     e.whatsapp = "whatsapp";
   if (!oneOf(PROJECT_TYPES, p.projectType)) e.projectType = "project_type";
+  if (p.dealType && !oneOf(DEAL_TYPES, p.dealType)) e.dealType = "deal_type";
   const d = p.description.trim();
   if (d.length < 20) e.description = "description_short";
   else if (d.length > LIMITS.description) e.description = "description_long";

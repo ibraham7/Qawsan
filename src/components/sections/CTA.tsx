@@ -114,7 +114,7 @@ function OrbitArt() {
                     },
                     "&:hover, &:focus-visible": {
                       scale: "1.22",
-                      color: "#04110C",
+                      color: "primary.contrastText",
                       bgcolor: "primary.main",
                       borderColor: "primary.main",
                       boxShadow: `0 0 0 7px rgba(${GREEN}, 0.16), 0 20px 44px -12px rgba(${GREEN}, 0.95)`,
@@ -336,7 +336,7 @@ function CTA() {
                   {t.cta.title1}
                   <Box
                     component="span"
-                    sx={{ display: "block", ...(isDark ? shimmerText() : shimmerText("#00A86B", "#00D084")) }}
+                    sx={{ display: "block", ...(isDark ? shimmerText() : shimmerText("#006B45", "#009A62")) }}
                   >
                     {t.cta.title2}
                   </Box>

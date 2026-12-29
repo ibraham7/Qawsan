@@ -214,7 +214,7 @@ function Reviews() {
             </Box>
             <Typography component="h2" sx={{ m: 0, fontSize: { xs: 34, sm: 44, md: 56 }, lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.025em", color: "text.primary" }}>
               {t.reviews.title1}
-              <Box component="span" sx={{ display: "block", ...(isDark ? shimmerText() : shimmerText("#00A86B", "#00D084")) }}>
+              <Box component="span" sx={{ display: "block", ...(isDark ? shimmerText() : shimmerText("#006B45", "#009A62")) }}>
                 {t.reviews.title2}
               </Box>
             </Typography>

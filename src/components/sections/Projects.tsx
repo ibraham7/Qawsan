@@ -113,7 +113,7 @@ function ProjectTab({
                     fontFamily: "Inter, sans-serif",
                     fontSize: 13,
                     fontWeight: 600,
-                    color: active ? "primary.main" : "text.disabled",
+                    color: active ? "primary.main" : "text.secondary",
                     transition: fade(["color"], 380),
                 }}
             >
@@ -143,7 +143,6 @@ function ProjectTab({
                         fontSize: 11.5,
                         letterSpacing: "0.03em",
                         color: "text.secondary",
-                        opacity: 0.8,
                         whiteSpace: "nowrap",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
@@ -587,7 +586,7 @@ function Projects() {
                             }}
                         >
                             {t.projects.title1}{" "}
-                            <Box component="span" sx={{ ...shimmerText(), direction: "rtl", unicodeBidi: "plaintext" }}>
+                            <Box component="span" sx={[{ direction: "rtl", unicodeBidi: "plaintext" }, (theme) => (theme.palette.mode === "dark" ? shimmerText() : shimmerText("#006B45", "#009A62"))]}>
                                 {t.projects.title2}
                             </Box>
                         </Typography>

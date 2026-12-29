@@ -13,6 +13,7 @@ import { createSign } from "node:crypto";
 import {
   BUDGETS,
   CONTACT_METHODS,
+  DEAL_TYPES,
   PROJECT_TYPES,
   TIMELINES,
   validate,
@@ -75,6 +76,7 @@ function parse(body: unknown): StartProjectPayload | null {
     email: str(o.email, 300),
     whatsapp: str(o.whatsapp, 60),
     projectType: str(o.projectType, 30),
+    dealType: str(o.dealType, 30),
     description: str(o.description, 5000),
     features: str(o.features, 5000),
     references: str(o.references, 5000),
@@ -83,12 +85,17 @@ function parse(body: unknown): StartProjectPayload | null {
     contactMethod: str(o.contactMethod, 30),
     consent: o.consent === true,
     website: str(o.website, 200),
+    lang: str(o.lang, 5),
     elapsed: typeof o.elapsed === "number" ? o.elapsed : 0,
   };
 }
 
 const label = (list: readonly { value: string; label: string }[], v: string) =>
   list.find((i) => i.value === v)?.label ?? v;
+
+// "buy or rent" shares the project-type cell, so the sheet keeps its columns
+const projectLabel = (p: StartProjectPayload) =>
+  [label(PROJECT_TYPES, p.projectType), p.dealType && label(DEAL_TYPES, p.dealType)].filter(Boolean).join(" - ");
 
 const b64 = (v: string | Buffer) => Buffer.from(v).toString("base64url");
 
@@ -134,7 +141,7 @@ async function saveToSheet(p: StartProjectPayload, ref: string) {
     p.company,
     p.email,
     p.whatsapp,
-    label(PROJECT_TYPES, p.projectType),
+    projectLabel(p),
     p.description,
     p.features,
     p.references,
@@ -167,7 +174,7 @@ async function notify(p: StartProjectPayload, ref: string) {
     ["الشركة", p.company || "-"],
     ["البريد", p.email],
     ["واتساب", p.whatsapp],
-    ["نوع المشروع", label(PROJECT_TYPES, p.projectType)],
+    ["نوع المشروع", projectLabel(p)],
     ["الميزانية", label(BUDGETS, p.budget)],
     ["المدة", label(TIMELINES, p.timeline)],
     ["وسيلة التواصل المفضلة", label(CONTACT_METHODS, p.contactMethod)],

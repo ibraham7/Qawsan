@@ -12,17 +12,17 @@ import type { ChatMessage } from "../../lib/ai";
 
 const COPY = {
     ar: {
-        chips: ["بدي موقع لشغلي", "شو بيعمل نظام العيادات؟", "كيف بتشتغلوا؟"], open: "اسأل المساعد", close: "إغلاق", title: "مساعد قوسان", hello: "أهلًا، اسألني عن خدماتنا أو عن نظام العيادات.",
+        chips: ["أريد موقعًا لعملي", "ما الفرق بين الشراء والإيجار؟", "كيف أطلب مشروعًا؟"], open: "اسأل المساعد", close: "إغلاق", title: "مساعد قوسان", hello: "أهلًا، اسألني عن خدماتنا أو احكِ لي عن مشروعك.",
         notice: "مساعد آلي وقد يخطئ. رسائلك تُرسل إلى مزوّد ذكاء اصطناعي، فلا تكتب معلومات شخصية أو صحية.",
         placeholder: "اكتب سؤالك", send: "إرسال", wait: "لحظة…", error: "تعذر الرد الآن. يمكنك مراسلتنا من نموذج المشروع.", form: "نموذج المشروع",
     },
     en: {
-        chips: ["I need a website", "What does the clinic system do?", "How do you work?"], open: "Ask the assistant", close: "Close", title: "Qawsan assistant", hello: "Hello, ask me about our services or the clinic system.",
+        chips: ["I need a website for my business", "Buy or rent: what is the difference?", "How do I order?"], open: "Ask the assistant", close: "Close", title: "Qawsan assistant", hello: "Hello, ask me about our services or tell me about your project.",
         notice: "An automated assistant that can be wrong. Messages go to an AI provider, so do not write personal or health details.",
         placeholder: "Your question", send: "Send", wait: "One moment…", error: "I can't answer right now. You can reach us through the project form.", form: "Project form",
     },
     tr: {
-        chips: ["Web sitesi istiyorum", "Klinik sistemi ne yapar?", "Nasıl çalışıyorsunuz?"], open: "Asistana sorun", close: "Kapat", title: "Qawsan asistanı", hello: "Merhaba, hizmetlerimizi veya klinik sistemini sorabilirsiniz.",
+        chips: ["İşim için web sitesi istiyorum", "Satın alma ile kiralama farkı nedir?", "Nasıl sipariş veririm?"], open: "Asistana sorun", close: "Kapat", title: "Qawsan asistanı", hello: "Merhaba, hizmetlerimizi sorabilir veya projenizi anlatabilirsiniz.",
         notice: "Otomatik bir asistandır ve yanılabilir. Mesajlarınız bir yapay zekâ sağlayıcısına gönderilir; kişisel veya sağlık bilgisi yazmayın.",
         placeholder: "Sorunuzu yazın", send: "Gönder", wait: "Bir saniye…", error: "Şu an yanıt veremiyorum. Proje formundan bize ulaşabilirsiniz.", form: "Proje formu",
     },
@@ -38,6 +38,16 @@ export default function Assistant() {
     const [busy, setBusy] = useState(false);
     const [failed, setFailed] = useState(false);
     const end = useRef<HTMLDivElement | null>(null);
+    const input = useRef<HTMLInputElement | null>(null);
+    const opener = useRef<HTMLButtonElement | null>(null);
+    const wasOpen = useRef(false);
+
+    // keyboard focus moves into the chat when it opens and back to the button when it closes
+    useEffect(() => {
+        if (open) input.current?.focus();
+        else if (wasOpen.current) opener.current?.focus();
+        wasOpen.current = open;
+    }, [open]);
 
     useEffect(() => {
         let live = true;
@@ -82,11 +92,13 @@ export default function Assistant() {
     return (
         <Box data-clarity-mask="true" sx={{ position: "fixed", bottom: 16, insetInlineEnd: 16, zIndex: 1200 }}>
             {!open ? (
-                <Button variant="contained" startIcon={<ChatRoundedIcon />} onClick={() => setOpen(true)} sx={{ borderRadius: 999, minHeight: 48, px: 2.5, fontWeight: 700, color: "#04110C", gap: 0.5 }}>
-                    {c.open}
+                // phones: a round icon, so it hides as little of the page as possible
+                <Button ref={opener} variant="contained" aria-label={c.open} onClick={() => setOpen(true)} sx={{ borderRadius: 999, minHeight: 52, minWidth: 52, px: { xs: 0, sm: 2.5 }, fontWeight: 700, color: "primary.contrastText", gap: 1 }}>
+                    <ChatRoundedIcon sx={{ fontSize: { xs: 24, sm: 20 } }} />
+                    <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>{c.open}</Box>
                 </Button>
             ) : (
-                <Box role="dialog" aria-label={c.title} sx={{ width: "min(360px, calc(100vw - 32px))", height: "min(500px, calc(100vh - 100px))", display: "flex", flexDirection: "column", borderRadius: "20px", border: "1px solid", borderColor: "divider", bgcolor: "background.paper", boxShadow: 8, overflow: "hidden" }}>
+                <Box role="dialog" aria-label={c.title} onKeyDown={(e) => e.key === "Escape" && setOpen(false)} sx={{ width: "min(360px, calc(100vw - 32px))", height: "min(500px, calc(100vh - 100px))", display: "flex", flexDirection: "column", borderRadius: "20px", border: "1px solid", borderColor: "divider", bgcolor: "background.paper", boxShadow: 8, overflow: "hidden" }}>
                     <Box sx={{ display: "flex", alignItems: "center", px: 2, py: 1, borderBottom: "1px solid", borderColor: "divider" }}>
                         <Typography sx={{ flex: 1, fontWeight: 700 }}>{c.title}</Typography>
                         <IconButton aria-label={c.close} onClick={() => setOpen(false)}>
@@ -96,7 +108,7 @@ export default function Assistant() {
                     <Box aria-live="polite" sx={{ flex: 1, overflowY: "auto", p: 1.5, display: "flex", flexDirection: "column", gap: 1 }}>
                         <Typography sx={{ ...bubble, alignSelf: "flex-start", bgcolor: "action.hover" }}>{c.hello}</Typography>
                         {messages.map((m, i) => (
-                            <Typography key={i} dir="auto" sx={{ ...bubble, alignSelf: m.role === "user" ? "flex-end" : "flex-start", bgcolor: m.role === "user" ? "primary.main" : "action.hover", color: m.role === "user" ? "#04110C" : "text.primary" }}>
+                            <Typography key={i} dir="auto" sx={{ ...bubble, alignSelf: m.role === "user" ? "flex-end" : "flex-start", bgcolor: m.role === "user" ? "primary.main" : "action.hover", color: m.role === "user" ? "primary.contrastText" : "text.primary" }}>
                                 {splitLinks(m.content).map((part, j) =>
                                     part.link ? (
                                         <a key={j} href={part.text} dir="ltr" style={{ color: "inherit", textDecoration: "underline" }}>
@@ -125,8 +137,8 @@ export default function Assistant() {
                     </Box>
                     <Box component="form" onSubmit={send} sx={{ p: 1.5, borderTop: "1px solid", borderColor: "divider" }}>
                         <Box sx={{ display: "flex", gap: 1 }}>
-                            <TextField size="small" fullWidth value={text} onChange={(e) => setText(e.target.value)} placeholder={c.placeholder} slotProps={{ htmlInput: { maxLength: CHAT_LIMITS.message, "aria-label": c.placeholder, dir: "auto" } }} />
-                            <Button type="submit" variant="contained" disabled={busy || !text.trim()} sx={{ color: "#04110C", fontWeight: 700 }}>
+                            <TextField inputRef={input} size="small" fullWidth value={text} onChange={(e) => setText(e.target.value)} placeholder={c.placeholder} slotProps={{ htmlInput: { maxLength: CHAT_LIMITS.message, "aria-label": c.placeholder, dir: "auto" } }} />
+                            <Button type="submit" variant="contained" disabled={busy || !text.trim()} sx={{ color: "primary.contrastText", fontWeight: 700 }}>
                                 {c.send}
                             </Button>
                         </Box>

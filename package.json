@@ -33,7 +33,8 @@
     "test:templates": "node scripts/test-templates.ts",
     "test:csvimport": "node scripts/test-csvimport.ts",
     "test:today": "node scripts/test-today.ts",
-    "test:ai": "node scripts/test-ai.ts"
+    "test:ai": "node scripts/test-ai.ts",
+    "test:site": "node scripts/test-site.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

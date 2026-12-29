@@ -18,7 +18,7 @@
  *
  * GA4 events (all carry `page_language`):
  *   page_view        every page load            page_location, page_path, page_title
- *   select_service   a service was chosen       service, source (footer | start_project_form)
+ *   select_service   a service was chosen       service, source (footer | services_section | start_project_form)
  *   start_project    first edit of the form     form_name
  *   generate_lead    the server accepted it     form_name, project_type — once per request ref
  *   contact_click    email/phone/WhatsApp/social method, placement (header | footer | page)
@@ -306,7 +306,7 @@ function onClick(event: MouseEvent) {
   if (!a) return;
 
   const service = a.getAttribute("data-track-service");
-  if (service) trackSelectService(service, "footer");
+  if (service) trackSelectService(service, a.closest("footer") ? "footer" : "services_section");
 
   const method = contactMethod(a);
   if (method) {

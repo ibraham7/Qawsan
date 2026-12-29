@@ -1,4 +1,5 @@
 import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
+import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 
 import {
   Box,
@@ -900,7 +901,7 @@ function Hero() {
                 <Box
                   component="span"
                   sx={{
-                    ...(isDark ? shimmerText() : shimmerText("#00A86B", "#00D084")),
+                    ...(isDark ? shimmerText() : shimmerText("#006B45", "#009A62")),
                   }}
                 >
                   {t.hero.title2}
@@ -982,12 +983,7 @@ function Hero() {
                 href={to("/start-project")}
                 variant="contained"
                 endIcon={
-                  <ArrowBackRounded
-                    sx={{
-                      transform:
-                        "rotate(180deg)",
-                    }}
-                  />
+                  ltr ? <ArrowForwardRounded /> : <ArrowBackRounded />
                 }
                 sx={{
                   minHeight: {

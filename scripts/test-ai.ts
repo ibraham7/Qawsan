@@ -26,7 +26,7 @@ it("lets the owner write longer messages", () => {
 });
 
 it("separates the text meant to be copied", () => {
-    assert.deepEqual(splitBlocks("المعنى\n\`\`\`text\nMerhaba\n\`\`\`\nشرح"), [{ copy: false, text: "المعنى" }, { copy: true, text: "Merhaba" }, { copy: false, text: "شرح" }]);
+    assert.deepEqual(splitBlocks("المعنى\n```text\nMerhaba\n```\nشرح"), [{ copy: false, text: "المعنى" }, { copy: true, text: "Merhaba" }, { copy: false, text: "شرح" }]);
 });
 
 it("links only our own sites", () => {

@@ -17,7 +17,7 @@ export const lightColors = {
     surface: "#F8FAF9",
     surfaceSecondary: "#E8F0EC",
 
-    primary: "#00A86B",
+    primary: "#007A4E",
     primaryDark: "#0E3D2E",
 
     textPrimary: "#0B1713",

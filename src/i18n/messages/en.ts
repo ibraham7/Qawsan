@@ -2,16 +2,16 @@ import type { Messages } from "./ar";
 
 const en: Messages = {
   meta: {
-    title: "Qawsan Studio — From Idea to Digital Product",
+    title: "Qawsan Studio — Websites, Apps and Systems for Every Sector",
     description:
-      "Qawsan is a digital studio that designs and builds websites, custom software, UI/UX and brand identities — taking ideas all the way to finished digital products.",
+      "Qawsan builds software for every sector: websites, online stores, mobile apps, custom systems, automation and AI, brand identity and UI/UX design.",
     ogTitle: "Qawsan Studio",
     ogDescription:
-      "From idea to digital product: websites, custom software, UI/UX and brand identity.",
+      "Software for every sector: websites, online stores, apps, custom systems, automation and AI, and brand identity.",
     ogImageAlt: "Qawsan Studio logo",
     startTitle: "Start Your Project | Qawsan Studio",
     startDescription:
-      "Tell us about your idea — project type, budget and timeline. The Qawsan team will get back to you to turn it into a website, a system or a complete digital product.",
+      "Tell us about your idea: a website, store, app, system or brand identity, to buy or to rent. We contact you to understand the details and send you a proposal.",
     blogTitle: "Blog | Qawsan Studio",
     blogDescription:
       "Practical guides from Qawsan for business owners, designers and developers on building websites and systems, user experience, brand identity and development.",
@@ -36,10 +36,10 @@ const en: Messages = {
   },
 
   hero: {
-    eyebrow: "Digital Studio",
+    eyebrow: "Software for every sector",
     title1: "From idea",
     title2: "to digital product.",
-    lead: "We build complete digital experiences — starting with your idea, moving through brand and design, all the way to development and launch.",
+    lead: "We build websites, online stores, apps and custom systems, automate work with AI, and design identities and interfaces. Whatever your sector.",
     cta: "Start Your Project",
     secondary: "See Our Work",
   },
@@ -56,6 +56,8 @@ const en: Messages = {
       test: "We test and refine every detail.",
       launch: "We launch the product into its users' hands.",
     },
+    prev: "Previous stage",
+    next: "Next stage",
   },
 
   projects: {
@@ -79,34 +81,11 @@ const en: Messages = {
     title2: "start with the details.",
     lead: "We bring design and technology together to create products that are clear, consistent and built to grow.",
     stats: {
-      projects: { value: 10, label: "projects live on the internet today", sub: "systems, websites and stores" },
-      sectors: { label: "Industries we work in", items: ["Health", "Sales", "Education", "Online stores", "Company websites", "Digital platforms"] },
+      projects: {
+        label: (n: number) => (n === 1 ? "published project you can visit" : "published projects you can visit"),
+        sub: "links are in the Work section",
+      },
       satisfaction: { label: "Client satisfaction", sub: "based on their ratings" },
-    },
-    pick: {
-      label: "What you get",
-      title: "What would you like us to build?",
-      lead: "Pick your kind of project to see what you get with us.",
-      cta: "Start this project",
-      note: "Tell us your idea and we'll get back to you.",
-      options: [
-        {
-          label: "A website for your business",
-          items: ["A design that reflects your brand and works on every device", "Shows up on Google and in AI answers", "In your language, and others if you like"],
-        },
-        {
-          label: "A system to run your business",
-          items: ["Screens designed around how you work, not the other way round", "Permissions for each team member by role", "Reports you understand at a glance"],
-        },
-        {
-          label: "A platform or app for your idea",
-          items: ["We start with a focused first version to test your idea", "Design, development and launch with one team", "It grows with you when it works"],
-        },
-        {
-          label: "A brand identity",
-          items: ["Logo, colours and fonts with a clear usage guide", "Applied to your website and posts", "An identity that sets you apart from competitors"],
-        },
-      ],
     },
   },
 
@@ -131,7 +110,7 @@ const en: Messages = {
     ratingLabels: ["Poor", "Fair", "Good", "Very good", "Excellent"],
     name: "Name",
     role: "Job title or company (optional)",
-    rolePlaceholder: "e.g. Clinic owner",
+    rolePlaceholder: "e.g. Store manager",
     text: "Your feedback",
     consent: "I agree to my feedback and name being shown on the Qawsan website.",
     submit: "Send my review",
@@ -152,11 +131,11 @@ const en: Messages = {
   about: {
     title1: "We craft the experiences",
     title2: "ideas deserve.",
-    p1: "Qawsan is a digital studio that brings design and technology together to build digital experiences and products — starting from an idea and ending with a real product.",
+    p1: "Qawsan brings design and technology together to build software people rely on at work: websites, stores, apps and systems, for every sector, from the idea to launch.",
     p2: "We believe good design is inseparable from technology, and that a successful product needs a clear vision at every stage — from visual identity and user experience to development, testing and launch.",
-    design: "Identity & visual experiences",
-    development: "Advanced digital products",
-    experience: "A clear, seamless experience",
+    design: "Brand identity and clear interfaces",
+    development: "Websites, stores, apps and systems",
+    experience: "Easy to use on every device",
   },
 
   cta: {
@@ -166,17 +145,23 @@ const en: Messages = {
     button: "Start Your Project",
   },
 
+  notFound: {
+    title: "This page does not exist",
+    text: "The link may have changed or been typed incorrectly.",
+    home: "Home page",
+  },
+
   footer: {
     tagline: "From idea to product.",
     links: "Links",
     services: "Services",
     contact: "Get in Touch",
-    identity: "Brand Identity",
-    uiux: "UI / UX",
-    development: "Development",
-    products: "Digital Products",
+    clinics: "Clinics page",
+    email: "Email",
+    legal: "Legal links",
+    rights: "All rights reserved.",
     rate: "Rate your experience",
-    motto: "We shape ideas. We build experiences.",
+    motto: "Software for every sector.",
     cookies: "Cookie settings",
   },
 
@@ -223,9 +208,10 @@ const en: Messages = {
     name: "Full name",
     company: "Company or organization (optional)",
     email: "Email",
-    whatsapp: "WhatsApp number with country code",
+    whatsapp: "WhatsApp, with country code",
     whatsappPlaceholder: "+44 7700 900123",
     projectType: "Project type",
+    dealType: "Buy or rent? (optional)",
     description: "Project description",
     features: "Features you need (optional)",
     references: "Links or similar examples (optional)",
@@ -250,11 +236,8 @@ const en: Messages = {
     ],
     close: "Close",
     options: {
-      website: "Website development",
-      software: "Custom software",
-      uiux: "UI/UX design",
-      branding: "Brand identity",
       other: "Other / Not sure yet",
+      unsure: "Not decided yet",
       lt500: "Under $500",
       "500-1000": "$500 – $1,000",
       "1000-3000": "$1,000 – $3,000",
@@ -275,6 +258,7 @@ const en: Messages = {
       email: "Enter a valid email address",
       whatsapp: "Enter the number with your country code, e.g. +447700900123",
       project_type: "Choose a project type",
+      deal_type: "Choose buy or rent, or leave it empty",
       description_short: "Write a short project description (at least 20 characters)",
       description_long: "The description is too long",
       budget: "Choose a budget",

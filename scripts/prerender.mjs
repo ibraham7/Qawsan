@@ -20,7 +20,7 @@ const SITE = "https://qawsan.website";
 // production builds of React/MUI (set before the renderer is imported)
 process.env.NODE_ENV ??= "production";
 
-const { render, fetchProjects, fetchReviews, postsByLocale, translationsOf, localize, MESSAGES, LEGAL, CLINICS, LOCALES, LOCALE_META, localizePath } =
+const { render, fetchProjects, fetchReviews, postsByLocale, translationsOf, localize, MESSAGES, LEGAL, CLINICS, SITE_COPY, SERVICE_KEYS, DEAL_KEYS, LOCALES, LOCALE_META, localizePath } =
   await import(pathToFileURL(path.join(SSR, "entry-server.js")).href);
 
 const ORG = { "@id": `${SITE}/#organization` };
@@ -60,11 +60,13 @@ const PAGES = [
   { page: "/cookies", kind: "cookies", priority: "0.3" },
   // shared by link with customers: prerendered, but kept out of the sitemap and of search results
   { page: "/review", kind: "review", priority: "0.3", noindex: true },
+  // written to /404.html, which Vercel serves for any address that is not a page
+  { page: "/404", kind: "notFound", noindex: true, only: "ar" },
 ];
 
 const routes = [];
 for (const locale of LOCALES) {
-  for (const p of PAGES) routes.push({ locale, ...p });
+  for (const p of PAGES) if (!p.only || p.only === locale) routes.push({ locale, ...p });
   for (const post of postsByLocale[locale]) {
     routes.push({ locale, kind: "post", page: `/blog/${post.slug}`, priority: "0.7", post });
   }
@@ -73,7 +75,7 @@ for (const locale of LOCALES) {
 const urlOf = (locale, page) => SITE + localizePath(locale, page);
 
 function alternatesOf(route) {
-  const locales = route.kind === "post" ? translationsOf(route.post.slug) : LOCALES;
+  const locales = route.only ? [route.only] : route.kind === "post" ? translationsOf(route.post.slug) : LOCALES;
   return locales.map((l) => ({ locale: l, url: urlOf(l, route.page) }));
 }
 
@@ -81,12 +83,8 @@ function alternatesOf(route) {
 
 function baseGraph(locale) {
   const t = MESSAGES[locale];
-  const services = [
-    [t.footer.identity, t.process.steps.brand],
-    [t.footer.uiux, t.process.steps.uiux],
-    [t.footer.development, t.process.steps.code],
-    [t.footer.products, t.process.steps.launch],
-  ];
+  const site = SITE_COPY[locale];
+  const services = SERVICE_KEYS.map((key) => ({ key, ...site.services.list[key] }));
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -99,7 +97,7 @@ function baseGraph(locale) {
         logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png`, width: 512, height: 512 },
         image: `${SITE}/og-image.png`,
         slogan: `${t.hero.title1} ${t.hero.title2}`,
-        description: t.about.p1,
+        description: site.summary,
         email: "ibrahim.dev.pr@gmail.com",
         contactPoint: {
           "@type": "ContactPoint",
@@ -108,14 +106,22 @@ function baseGraph(locale) {
           url: urlOf(locale, "/start-project"),
           availableLanguage: ["ar", "en", "tr"],
         },
-        knowsAbout: services.map(([name]) => name),
+        knowsLanguage: ["ar", "en", "tr"],
+        knowsAbout: services.map((s) => s.name),
         sameAs: ["https://www.instagram.com/qawsa.n", "https://www.linkedin.com/in/ibrahimajanji/"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: t.footer.services,
-          itemListElement: services.map(([name, description]) => ({
+          name: site.services.label,
+          itemListElement: services.map((s) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name, description },
+            url: urlOf(locale, `/start-project?type=${s.key}`),
+            itemOffered: {
+              "@type": "Service",
+              name: s.name,
+              description: s.text,
+              provider: ORG,
+              availableLanguage: ["ar", "en", "tr"],
+            },
           })),
         },
       },
@@ -159,6 +165,19 @@ function projectsSchema(locale, rows) {
 function pageSchemas(route, locale, t) {
   const out = [];
   if (route.kind === "home" && projects.length) out.push(projectsSchema(locale, projects));
+  if (route.kind === "home") {
+    // the same questions and answers are visible on the page (#faq)
+    const { faq, order } = SITE_COPY[locale];
+    const questions = [{ q: order.title, a: order.steps.join(" ") }, ...faq.items];
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${urlOf(locale, "/")}#faq`,
+      inLanguage: locale,
+      about: ORG,
+      mainEntity: questions.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    });
+  }
   if (route.kind === "blog") {
     out.push({
       "@context": "https://schema.org",
@@ -237,6 +256,7 @@ for (const route of routes) {
     review: { title: t.review.metaTitle, description: t.review.metaDescription, ogTitle: t.review.metaTitle, ogDescription: t.review.metaDescription },
     blog: { title: t.meta.blogTitle, description: t.meta.blogDescription, ogTitle: t.meta.blogTitle, ogDescription: t.meta.blogDescription },
     clinics: { title: CLINICS[locale].metaTitle, description: CLINICS[locale].metaDescription, ogTitle: CLINICS[locale].metaTitle, ogDescription: CLINICS[locale].metaDescription },
+    notFound: { title: `${t.notFound.title} | Qawsan`, description: t.notFound.text, ogTitle: t.notFound.title, ogDescription: t.notFound.text },
     privacy: legalCopy(locale, "privacy"),
     terms: legalCopy(locale, "terms"),
     cookies: legalCopy(locale, "cookies"),
@@ -279,7 +299,6 @@ for (const route of routes) {
     // the template's Arabic defaults (for the dev server) are replaced per language
     .replace(/<link rel="alternate" type="application\/rss\+xml"[^>]*>\s*/, "")
     .replace(/<meta property="og:locale" content="[^"]*"\s*\/>\s*/, "")
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/, "")
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeAttr(copy.title)}</title>`);
 
   page = setTag(page, /(<meta\s+name="description"\s+content=")[^"]*/, escapeAttr(copy.description));
@@ -295,7 +314,7 @@ for (const route of routes) {
     page = page.replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />');
   }
 
-  const out = path.join(DIST, routePath === "/" ? "index.html" : `${routePath.slice(1)}/index.html`);
+  const out = path.join(DIST, routePath === "/" ? "index.html" : route.kind === "notFound" ? "404.html" : `${routePath.slice(1)}/index.html`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, page);
   console.log(`prerender: ${routePath.padEnd(40)} ${Math.round(page.length / 1024)} KB`);
@@ -342,24 +361,41 @@ const blogLines = (locale) =>
     .map((p) => `- [${p.title}](${urlOf(locale, `/blog/${p.slug}`)}): ${p.description}`)
     .join("\n");
 
+const site = SITE_COPY.en;
 fs.writeFileSync(
   path.join(DIST, "llms.txt"),
   `# Qawsan Studio — قوسان
 
-> Qawsan is a digital studio that brings design and technology together to build digital experiences and products, from the first idea to a real launch: brand identity, UI/UX design, custom websites and software, testing and release. Clients don't need a finished design or brand — Qawsan starts from the idea.
-
-> قوسان استوديو رقمي يجمع بين التصميم والتقنية لبناء تجارب ومنتجات رقمية تبدأ من الفكرة وتنتهي بمنتج حقيقي: الهوية البصرية، تصميم UI/UX، تطوير المواقع والبرمجيات المخصصة، والمنتجات الرقمية.
-
-> Qawsan; fikirden gerçek bir ürüne uzanan dijital deneyimler geliştiren bir dijital stüdyodur: marka kimliği, UI/UX tasarımı, web siteleri ve özel yazılım geliştirme.
+${["en", "ar", "tr"].map((l) => `> ${SITE_COPY[l].summary}`).join("\n\n")}
 
 The site is available in three languages: Arabic (${SITE}/), English (${SITE}/en) and Turkish (${SITE}/tr).
 
 ## Services
 
-- Brand identity: ${MESSAGES.en.process.steps.brand}
-- UI / UX design: ${MESSAGES.en.process.steps.uiux}
-- Development: ${MESSAGES.en.process.steps.code}
-- Digital products: ${MESSAGES.en.process.steps.launch}
+${SERVICE_KEYS.map((k) => `- ${site.services.list[k].name}: ${site.services.list[k].text}`).join("\n")}
+
+## Sectors
+
+Every sector, including: ${site.sectors.items.join(", ")}. Clinics are one sector among them: [what Qawsan builds for clinics](${SITE}/en/clinics). The Qawsan Clinic management system on that page is a demo and is not currently offered to clinics inside Türkiye.
+
+## Buy or rent
+
+${site.deals.lead}
+
+${DEAL_KEYS.map((k) => {
+  const d = site.deals.list[k];
+  return `### ${d.name}\n\n- ${site.deals.rows.includes}: ${d.includes}\n- ${site.deals.rows.suits}: ${d.suits}\n- ${site.deals.rows.end}: ${d.end}`;
+}).join("\n\n")}
+
+${site.deals.note}
+
+## How to order
+
+${site.order.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}
+
+## Common questions
+
+${site.faq.items.map(({ q, a }) => `- ${q} ${a}`).join("\n")}
 
 ## Process
 
@@ -388,7 +424,8 @@ ${blogLines("tr")}
 
 ## Contact
 
-- [Start a project](${SITE}/en/start-project): project request form
+- Languages: Arabic, English, Turkish
+- Project request form: [English](${SITE}/en/start-project), [العربية](${SITE}/start-project), [Türkçe](${SITE}/tr/start-project)
 - Email: ibrahim.dev.pr@gmail.com
 - [Instagram](https://www.instagram.com/qawsa.n)
 - [LinkedIn](https://www.linkedin.com/in/ibrahimajanji/)

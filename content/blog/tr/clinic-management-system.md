@@ -47,7 +47,7 @@ Klinikteki herkesin her şeyi görmesi gerekmez. Resepsiyon görevlisi randevula
 
 ## Hazır sistem mi, özel sistem mi?
 
-| | Hazır sistem | Özel sistem |
+| Karşılaştırma | Hazır sistem | Özel sistem |
 | --- | --- | --- |
 | Başlangıç | Hızlı | Analiz ve geliştirme için zaman gerekir |
 | Uyum | Siz sisteme uyum sağlarsınız | Sistem sizin çalışma şeklinize uyum sağlar |
@@ -73,4 +73,4 @@ Bu sorulara vereceğiniz yanıtlar, proje analizinin yarısıdır.
 
 İlginizi çekebilir: [MVP Nedir ve Dijital Projenize Neden MVP ile Başlamalısınız?](/tr/blog/what-is-mvp)
 
-Kliniğiniz için bir sistem mi düşünüyorsunuz? [Kliniğinizin ihtiyaçlarını bize anlatın](/tr/start-project); ilk günden fark yaratacak işlevlerle başlayan bir kapsam önerelim.
+Not: Klinik yönetim sistemini şu anda Türkiye'deki kliniklere sunmuyoruz. Klinikler için neler yaptığımızı [klinikler sayfasında](/tr/clinics) görebilir, diğer projeleriniz için [ihtiyacınızı bize yazabilirsiniz](/tr/start-project).

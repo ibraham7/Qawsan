@@ -33,7 +33,7 @@ form value is ever sent.
 | Event | When | Parameters |
 |---|---|---|
 | `page_view` | every page load (the site uses full page loads, one per navigation) | `page_location` (campaign params only), `page_path`, `page_title` |
-| `select_service` | footer service link clicked, or project type chosen in the form | `service`, `source` = `footer` / `start_project_form` |
+| `select_service` | service clicked in the footer or the services section, or project type chosen in the form | `service`, `source` = `footer` / `services_section` / `start_project_form` |
 | `start_project` | first edit of the project form, once per page | `form_name` |
 | `generate_lead` | **only** after the server answers OK for a project request; once per request ref | `form_name`, `project_type` |
 | `contact_click` | email / phone / WhatsApp / Instagram / LinkedIn link clicked | `method`, `placement` = `header` / `footer` / `page` |

@@ -301,7 +301,7 @@ function Review({ mode, onToggleTheme }: Props) {
               variant="contained"
               size="large"
               disabled={status === "sending"}
-              sx={{ minHeight: 54, borderRadius: 999, fontWeight: 700, fontSize: 16, color: "#04110C" }}
+              sx={{ minHeight: 54, borderRadius: 999, fontWeight: 700, fontSize: 16, color: "primary.contrastText" }}
             >
               {status === "sending" ? (
                 <>

@@ -5,6 +5,7 @@ import { fade } from "../../theme/motion";
 import { openConsentSettings } from "../../lib/consent";
 import { TRACKING } from "../../lib/analytics";
 import { LEGAL } from "../../i18n/legal";
+import { SERVICE_KEYS, SITE } from "../../i18n/site";
 
 const socialLinks = [
   {
@@ -23,6 +24,7 @@ const socialLinks = [
 
 function Footer() {
   const { t, to, dir, locale } = useI18n();
+  const site = SITE[locale];
   const legal = LEGAL[locale].ui;
   const legalLinks = [
     { label: legal.privacy, href: to("/privacy") },
@@ -36,15 +38,13 @@ function Footer() {
     { label: t.nav.projects, href: to("/#projects") },
     { label: t.nav.services, href: to("/#services") },
     { label: t.nav.about, href: to("/#about") },
+    { label: site.deals.nav, href: to("/#buy-or-rent") },
     { label: t.nav.blog, href: to("/blog") },
   ];
 
   const serviceLinks = [
-    { label: t.footer.identity, href: to("/#services"), key: "identity" },
-    { label: t.footer.uiux, href: to("/#services"), key: "uiux" },
-    { label: t.footer.development, href: to("/#services"), key: "development" },
-    { label: t.footer.products, href: to("/#services"), key: "products" },
-    { label: "Qawsan Clinic", href: to("/clinics"), key: "clinic" },
+    ...SERVICE_KEYS.map((key) => ({ label: site.services.list[key].name, href: to("/#services"), key: key as string })),
+    { label: t.footer.clinics, href: to("/clinics"), key: "clinic" },
   ];
 
   const rateLink = { label: t.footer.rate, href: to("/review") };
@@ -449,16 +449,8 @@ function Footer() {
                   key={social.label}
                   component="a"
                   href={social.href}
-                  target={
-                    social.label === "Email"
-                      ? undefined
-                      : "_blank"
-                  }
-                  rel={
-                    social.label === "Email"
-                      ? undefined
-                      : "noopener noreferrer"
-                  }
+                  target={social.href.startsWith("https:") ? "_blank" : undefined}
+                  rel={social.href.startsWith("https:") ? "noopener noreferrer" : undefined}
                   sx={{
                     width: "fit-content",
 
@@ -491,7 +483,7 @@ function Footer() {
                     },
                   }}
                 >
-                  {social.label}
+                  {social.href.startsWith("mailto:") ? t.footer.email : social.label}
                 </Box>
               ))}
             </Box>
@@ -525,7 +517,7 @@ function Footer() {
 
                 bgcolor: "primary.main",
 
-                color: "#06130E",
+                color: "primary.contrastText",
 
                 fontSize: {
                   xs: 13,
@@ -592,6 +584,9 @@ function Footer() {
               sm: 3,
             },
 
+            // on phones the assistant button floats over the last lines
+            pb: { xs: 11, sm: 3 },
+
             borderTop: "1px solid",
 
             borderColor: "divider",
@@ -615,10 +610,11 @@ function Footer() {
             }}
           >
             © {new Date().getFullYear()} QAWSAN.
-            All rights reserved.
+            {" "}
+            <bdi>{t.footer.rights}</bdi>
           </Typography>
 
-          <Box component="nav" aria-label="Legal" sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: { xs: 1.5, sm: 2.5 } }}>
+          <Box component="nav" aria-label={t.footer.legal} sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: { xs: 1.5, sm: 2.5 } }}>
             {legalLinks.map((l) => (
               <Box
                 key={l.href}

@@ -202,6 +202,13 @@ export function withGallery(p: Project): Project {
     };
 }
 
+const CATEGORY_AR: Record<string, string> = {
+    Branding: "هوية بصرية",
+    "System Design": "تصميم أنظمة",
+    "UI/UX": "تصميم واجهات",
+    Development: "برمجة",
+};
+
 export interface ProjectText {
     title: string;
     category: string;
@@ -210,7 +217,11 @@ export interface ProjectText {
 
 /** the project's copy in the visitor's language; Arabic is the stored original */
 export function localize(p: Project, locale: Locale): ProjectText {
-    if (locale === "ar") return { title: p.title, category: p.category, description: p.description };
+    if (locale === "ar") {
+        // categories are stored in English; Arabic visitors see them in Arabic
+        const category = p.category.replace(/Branding|System Design|UI\/UX|Development/g, (word) => CATEGORY_AR[word]);
+        return { title: p.title, category, description: p.description };
+    }
     const built = BUILT_IN[p.link]?.[locale];
     const fromDb =
         locale === "en"
