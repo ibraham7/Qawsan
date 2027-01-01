@@ -71,7 +71,7 @@ const ar: SiteCopy = {
     list: {
       buy: {
         name: "شراء مرة واحدة",
-        includes: "التصميم والبرمجة والتسليم. تدفع على دفعات مكتوبة في الاتفاق، أولها عند البدء. الاستضافة والدومين والصيانة خدمة سنوية اختيارية.",
+        includes: "التصميم والبرمجة والتسليم. تدفع على دفعات مكتوبة في الاتفاق، أولها عند البدء. في المواقع، أول سنة استضافة ودومين ضمن السعر، ومن السنة الثانية تصبح الاستضافة والدومين والصيانة خدمة سنوية اختيارية.",
         suits: "لمن يريد أن يملك العمل، ويفضّل أن يدفع تكلفته مرة واحدة.",
         end: "بعد التسليم واكتمال الدفع يصبح العمل ملكك. يمكننا متابعة الاستضافة والصيانة، أو تتولاها أنت.",
         cta: "أريد الشراء",
@@ -80,7 +80,7 @@ const ar: SiteCopy = {
         name: "إيجار شهري",
         includes: "رسوم تأسيس تُدفع مرة واحدة، ثم اشتراك شهري يشمل الاستضافة والدومين والصيانة والدعم.",
         suits: "لمن يفضّل توزيع التكلفة على أشهر، وأن نتولى نحن المتابعة التقنية.",
-        end: "للاشتراك مدة دنيا، والإيجار ليس شراءً. نتفق كتابةً قبل البدء على ما يحدث بعد انتهائه، ومنه مصير الموقع والدومين والمحتوى.",
+        end: "تختار عقد سنة برسوم تأسيس أقل، أو اشتراكًا بدون التزام برسوم تأسيس أعلى. والإيجار ليس شراءً. نتفق كتابةً قبل البدء على ما يحدث بعد انتهائه، ومنه مصير الموقع والدومين والمحتوى.",
         cta: "أريد الإيجار",
       },
     },
@@ -142,7 +142,7 @@ const en: SiteCopy = {
     list: {
       buy: {
         name: "Buy once",
-        includes: "Design, development and delivery. You pay in instalments written into the agreement, the first one at the start. Hosting, domain and maintenance are an optional yearly service.",
+        includes: "Design, development and delivery. You pay in instalments written into the agreement, the first one at the start. For websites, the first year of hosting and domain is included in the price; from the second year, hosting, domain and maintenance are an optional yearly service.",
         suits: "Anyone who wants to own the work and prefers to pay for it once.",
         end: "After delivery and full payment the work is yours. We can keep looking after hosting and maintenance, or you can do it yourself.",
         cta: "I want to buy",
@@ -151,7 +151,7 @@ const en: SiteCopy = {
         name: "Rent monthly",
         includes: "A one-time setup fee, then a monthly subscription that covers hosting, domain, maintenance and support.",
         suits: "Anyone who prefers to spread the cost over months and leave the technical side to us.",
-        end: "The subscription has a minimum term, and renting is not buying. Before we start we agree in writing on what happens when it ends, including the site, the domain and the content.",
+        end: "Choose a one-year contract with a lower setup fee, or no commitment with a higher one. Renting is not buying. Before we start we agree in writing on what happens when it ends, including the site, the domain and the content.",
         cta: "I want to rent",
       },
     },
@@ -213,7 +213,7 @@ const tr: SiteCopy = {
     list: {
       buy: {
         name: "Tek seferlik satın alma",
-        includes: "Tasarım, geliştirme ve teslim. İlki başlangıçta olmak üzere, anlaşmada yazılı taksitlerle ödersiniz. Barındırma, alan adı ve bakım isteğe bağlı yıllık bir hizmettir.",
+        includes: "Tasarım, geliştirme ve teslim. İlki başlangıçta olmak üzere, anlaşmada yazılı taksitlerle ödersiniz. Web sitelerinde ilk yılın barındırma ve alan adı fiyata dahildir; ikinci yıldan itibaren barındırma, alan adı ve bakım isteğe bağlı yıllık bir hizmettir.",
         suits: "İşin sahibi olmak ve bedelini bir kez ödemek isteyenlere.",
         end: "Teslim ve ödemenin tamamlanmasından sonra iş sizin olur. Barındırma ve bakımı biz sürdürebiliriz ya da siz üstlenebilirsiniz.",
         cta: "Satın almak istiyorum",
@@ -222,7 +222,7 @@ const tr: SiteCopy = {
         name: "Aylık kiralama",
         includes: "Bir kez ödenen kurulum ücreti, ardından barındırma, alan adı, bakım ve desteği kapsayan aylık abonelik.",
         suits: "Maliyeti aylara yaymak ve teknik takibi bize bırakmak isteyenlere.",
-        end: "Aboneliğin asgari bir süresi vardır ve kiralama satın alma değildir. Bittiğinde ne olacağını (site, alan adı ve içerik dahil) başlamadan önce yazılı olarak kararlaştırırız.",
+        end: "Daha düşük kurulum ücretiyle bir yıllık sözleşmeyi ya da daha yüksek kurulum ücretiyle taahhütsüz aboneliği seçersiniz. Kiralama satın alma değildir. Bittiğinde ne olacağını (site, alan adı ve içerik dahil) başlamadan önce yazılı olarak kararlaştırırız.",
         cta: "Kiralamak istiyorum",
       },
     },
